@@ -1,0 +1,61 @@
+{
+  "note": "AI-generated background scenes (Higgsfield, Seedance 2.5, 720p, 9:16, 5 s, no audio); the prompts are in prompts/next/higgsfield.md. The HUD is composited on top from real simulator captures. The clips themselves sit in the assets/scenes folder of the project that uses them (ad/ and sport-v3/). Two failed takes (a bent barbell, unnatural hands) were regenerated and are not in this repository.",
+  "scenes": [
+    {
+      "file": "01-locker.mp4",
+      "status": "ready",
+      "shows": "Hand puts a phone on the locker shelf, the door closes, a hand turns the combination lock (no face)",
+      "beat": "Hook: Leave your phone in the locker.",
+      "hud": "none"
+    },
+    {
+      "file": "02-walk-in.mp4",
+      "status": "ready",
+      "shows": "Person with slim black glasses walks across the gym to the bench, filmed from behind",
+      "beat": "Your workout is on your glasses.",
+      "hud": "small, upper middle, optional: the pack list or Push first set"
+    },
+    {
+      "file": "03-bench-pov.mp4",
+      "status": "ready",
+      "shows": "First-person on the bench pressing a straight barbell, dark t-shirt, dark ceiling with small spotlights in the upper half",
+      "beat": "The set: target and last time",
+      "hud": "upper middle over the ceiling: set screen (80 kg x 8 reps, last 77.5 kg x 8)"
+    },
+    {
+      "file": "04-rest-pov.mp4",
+      "status": "ready",
+      "shows": "First-person resting on the bench, towel and bottle on the floor, then looking up",
+      "beat": "Rest timer runs by itself, next set appears",
+      "hud": "upper middle: rest timer counting down, then next set"
+    },
+    {
+      "file": "05-kitchen-pov.mp4",
+      "status": "ready",
+      "shows": "Pour-over coffee from above: white dripper on a glass carafe, black gooseneck kettle pours, steam; bright wall in the upper part",
+      "beat": "One app for every routine",
+      "hud": "upper middle: V60 step with its timer. The wall is bright, so put a soft dark gradient behind the HUD for contrast"
+    },
+    {
+      "file": "11-golf-fairway-pov.mp4",
+      "status": "ready",
+      "shows": "First-person on a fairway in morning mist looking at a green, trees on the sides, bright sky on top",
+      "beat": "Golf: distance to the green",
+      "hud": "upper middle over the sky; the sky is bright, so use the dark gradient behind the HUD as in the kitchen scene"
+    },
+    {
+      "file": "12-golf-walk-pov.mp4",
+      "status": "ready",
+      "shows": "First-person walking towards a green with a flag at sunset, golf bag in the lower right corner, sky on top",
+      "beat": "Golf: distance counting down while you walk",
+      "hud": "upper middle over the sky; the golf bag corner shows a small logo-like detail, keep it out of frame or soft"
+    },
+    {
+      "file": "13-padel-pov.mp4",
+      "status": "ready",
+      "shows": "First-person at the baseline of an indoor padel court, opponents across the net, dark ceiling with lights on top, racket at the bottom",
+      "beat": "Padel: every point, one tap",
+      "hud": "upper middle over the dark ceiling. The racket at the bottom has a few letters on it: crop the bottom 20 percent away or blur the racket so no lettering is readable"
+    }
+  ]
+}

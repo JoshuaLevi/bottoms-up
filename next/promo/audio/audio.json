@@ -1,0 +1,655 @@
+{
+ "note": "Generated with the ElevenLabs CLI 1.7.1 using its own login; no key is stored here. Music: 1 generation. Sound effects: 7 generations. Two earlier mix scripts (mix.py, mix_v3.py) and the cuts they made are not in this repository; mix_v3final.py made the cut that ships here.",
+ "music": {
+  "file": "music-bed.mp3",
+  "model": "music_v2_5",
+  "request": {
+   "model_id": "music_v2_5",
+   "composition_plan": {
+    "chunks": [
+     {
+      "duration_ms": 3500,
+      "text": "[Instrumental Intro]",
+      "positive_styles": [
+       "modern minimal electronic",
+       "instrumental",
+       "clean soft pulse",
+       "warm analog pads",
+       "calm anticipation",
+       "sparse",
+       "premium sports brand ad",
+       "great production quality"
+      ],
+      "negative_styles": [
+       "vocals",
+       "singing",
+       "spoken words",
+       "heavy drums"
+      ]
+     },
+     {
+      "duration_ms": 6800,
+      "text": "[Instrumental Build]",
+      "positive_styles": [
+       "kick drum enters",
+       "steady upbeat four on the floor pulse",
+       "lifting",
+       "bright plucked synth arpeggio",
+       "driving but clean"
+      ],
+      "negative_styles": [
+       "vocals",
+       "distorted bass"
+      ]
+     },
+     {
+      "duration_ms": 3300,
+      "text": "[Instrumental Breakdown]",
+      "positive_styles": [
+       "drums drop out",
+       "a breath",
+       "filtered pads",
+       "soft sub pulse only",
+       "spacious and calm"
+      ],
+      "negative_styles": [
+       "vocals",
+       "drums",
+       "risers"
+      ]
+     },
+     {
+      "duration_ms": 4600,
+      "text": "[Instrumental Groove]",
+      "positive_styles": [
+       "groove returns gently",
+       "airy open outdoor feel",
+       "light percussion",
+       "warm synth chords"
+      ],
+      "negative_styles": [
+       "vocals"
+      ]
+     },
+     {
+      "duration_ms": 6300,
+      "text": "[Instrumental Peak]",
+      "positive_styles": [
+       "full energy",
+       "punchy clean drums",
+       "bouncy bassline",
+       "upbeat and confident",
+       "bright synth hook"
+      ],
+      "negative_styles": [
+       "vocals",
+       "harsh distortion"
+      ]
+     },
+     {
+      "duration_ms": 4500,
+      "text": "[Instrumental Outro]",
+      "positive_styles": [
+       "clean resolve",
+       "final sustained major chord",
+       "drums stop",
+       "gentle decay to silence"
+      ],
+      "negative_styles": [
+       "vocals",
+       "abrupt cut"
+      ]
+     }
+    ]
+   }
+  },
+  "command": "elevenlabs music compose --json \"$(cat requests/music.json)\" -o music-bed.mp3 -q",
+  "duration_s": 29.04,
+  "placement": {
+   "start_s": 0.0,
+   "gain_db": -1.1,
+   "automation": "crossfade to a low-passed copy (900 Hz) from 10.2 to 13.7 s, dry 0.15 / wet 0.6 in the hold"
+  }
+ },
+ "sfx": [
+  {
+   "file": "sfx-locker.mp3",
+   "prompt": "Metal gym locker door swings shut with a soft thud, then a small combination lock clicks, close-up, clean, quiet room, no music",
+   "request": {
+    "text": "Metal gym locker door swings shut with a soft thud, then a small combination lock clicks, close-up, clean, quiet room, no music",
+    "duration_seconds": 2.0,
+    "prompt_influence": 0.5,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-locker.mp3 -q",
+   "duration_s": 2.038,
+   "placements": [
+    {
+     "start_s": 2.56,
+     "gain_db": -12.0,
+     "cue": "locker door shuts (picture ~2.7 s, peak at +0.15 s)"
+    }
+   ]
+  },
+  {
+   "file": "sfx-tick.mp3",
+   "prompt": "A very soft short clean digital UI tick, subtle premium confirmation click, minimal, no reverb",
+   "request": {
+    "text": "A very soft short clean digital UI tick, subtle premium confirmation click, minimal, no reverb",
+    "duration_seconds": 0.5,
+    "prompt_influence": 0.6,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-tick.mp3 -q",
+   "duration_s": 0.522,
+   "placements": [
+    {
+     "start_s": 7.47,
+     "gain_db": 6.0,
+     "cue": "tap: set done, check mark on the lens (7.46 s)"
+    },
+    {
+     "start_s": 18.58,
+     "gain_db": 6.0,
+     "cue": "tap = point us, 30-15 -> 40-15 (18.54 s)"
+    },
+    {
+     "start_s": 21.19,
+     "gain_db": 6.0,
+     "cue": "swipe = point them, 40-30 (21.15 s)"
+    },
+    {
+     "start_s": 23.9,
+     "gain_db": 6.0,
+     "cue": "swipe = point them, 40-40 golden point (23.86 s)"
+    }
+   ]
+  },
+  {
+   "file": "sfx-collapse.mp3",
+   "prompt": "A gentle soft airy whoosh that shrinks away into silence, subtle interface collapse, quiet and premium",
+   "request": {
+    "text": "A gentle soft airy whoosh that shrinks away into silence, subtle interface collapse, quiet and premium",
+    "duration_seconds": 1.0,
+    "prompt_influence": 0.5,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-collapse.mp3 -q",
+   "duration_s": 1.045,
+   "placements": [
+    {
+     "start_s": 11.21,
+     "gain_db": -13.0,
+     "cue": "rest view collapses to the corner number (11.3 s)"
+    }
+   ]
+  },
+  {
+   "file": "sfx-wind.mp3",
+   "prompt": "Soft calm morning breeze over an open golf course, faint distant birds, quiet outdoor ambience",
+   "request": {
+    "text": "Soft calm morning breeze over an open golf course, faint distant birds, quiet outdoor ambience",
+    "duration_seconds": 5.0,
+    "prompt_influence": 0.4,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-wind.mp3 -q",
+   "duration_s": 5.042,
+   "placements": [
+    {
+     "start_s": 13.45,
+     "gain_db": 22.0,
+     "cue": "breeze under both golf shots (13.6-18.2 s)"
+    }
+   ]
+  },
+  {
+   "file": "sfx-padel.mp3",
+   "prompt": "Indoor padel court, two soft racket hits on a padel ball with a short gap, slight hall echo, natural, no voices",
+   "request": {
+    "text": "Indoor padel court, two soft racket hits on a padel ball with a short gap, slight hall echo, natural, no voices",
+    "duration_seconds": 3.0,
+    "prompt_influence": 0.5,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-padel.mp3 -q",
+   "duration_s": 3.03,
+   "placements": [
+    {
+     "start_s": 18.25,
+     "gain_db": 12.0,
+     "cue": "ball hits on the padel court"
+    },
+    {
+     "start_s": 20.9,
+     "gain_db": 10.0,
+     "cue": "ball hits on the padel court"
+    }
+   ]
+  },
+  {
+   "file": "sfx-chime.mp3",
+   "prompt": "A single soft clean bright chime, gentle bell tone with a short warm decay, premium logo sting",
+   "request": {
+    "text": "A single soft clean bright chime, gentle bell tone with a short warm decay, premium logo sting",
+    "duration_seconds": 2.0,
+    "prompt_influence": 0.5,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-chime.mp3 -q",
+   "duration_s": 2.038,
+   "placements": [
+    {
+     "start_s": 24.95,
+     "gain_db": -9.0,
+     "cue": "end card: the Next mark is stamped (24.9-25.3 s)"
+    }
+   ]
+  },
+  {
+   "file": "sfx-lock.mp3",
+   "prompt": "A small metal combination padlock dial turning with a soft mechanical click, close-up, quiet, clean",
+   "request": {
+    "text": "A small metal combination padlock dial turning with a soft mechanical click, close-up, quiet, clean",
+    "duration_seconds": 0.6,
+    "prompt_influence": 0.6,
+    "model_id": "eleven_text_to_sound_v2"
+   },
+   "command": "elevenlabs text-to-sound-effects convert --json '<request>' --params '{\"output_format\":\"mp3_44100_128\"}' -o sfx-lock.mp3 -q",
+   "duration_s": 0.627,
+   "placements": [
+    {
+     "start_s": 2.85,
+     "gain_db": 10.0,
+     "cue": "combination lock turns (picture ~3.0-3.4 s)"
+    }
+   ]
+  }
+ ],
+ "mix": {
+  "script": "mix.py",
+  "master": "loudnorm two-pass to -14 LUFS, TP -1.5 dBTP",
+  "output": "../next-sport-9x16-audio.mp4 (video stream copied, AAC LC 192k 48 kHz stereo)"
+ },
+ "voice": [
+  {
+   "file": "vo-ask.mp3",
+   "for": "v3 audio cut, golf Ask beat (wearer question)",
+   "text": "How far to the hole?",
+   "voice": "Roger - Laid-Back, Casual, Resonant (premade, CwhRBWXzGAHq8TQ4Fs17)",
+   "model": "eleven_multilingual_v2",
+   "request": {
+    "text": "How far to the hole?",
+    "model_id": "eleven_multilingual_v2",
+    "language_code": "en",
+    "voice_settings": {
+     "stability": 0.55,
+     "similarity_boost": 0.75,
+     "style": 0.1,
+     "speed": 0.95,
+     "use_speaker_boost": true
+    }
+   },
+   "command": "elevenlabs text-to-speech convert --voice-id CwhRBWXzGAHq8TQ4Fs17 --json \"$(cat requests/tts-ask.json)\" --params '{\"output_format\":\"mp3_44100_128\"}' -o vo-ask.mp3 -q",
+   "duration_s": 1.384,
+   "measured": {
+    "integrated_lufs": -23.5,
+    "peak_dbfs": -7.3
+   },
+   "credits": "20 credits",
+   "placement": "v3 audio cut, 17.4 s (Ask beat, while the lens shows Listening), +9 dB"
+  }
+ ],
+ "v3": {
+  "music": {
+   "file": "music-bed-v3.mp3",
+   "model": "music_v2_5",
+   "request": {
+    "model_id": "music_v2_5",
+    "composition_plan": {
+     "chunks": [
+      {
+       "duration_ms": 3000,
+       "text": "[Instrumental Intro]",
+       "positive_styles": [
+        "modern minimal electronic",
+        "instrumental",
+        "clean soft pulse",
+        "warm analog pads",
+        "calm anticipation",
+        "sparse",
+        "premium sports brand ad",
+        "great production quality"
+       ],
+       "negative_styles": [
+        "vocals",
+        "singing",
+        "spoken words",
+        "heavy drums"
+       ]
+      },
+      {
+       "duration_ms": 5400,
+       "text": "[Instrumental Build]",
+       "positive_styles": [
+        "kick drum enters",
+        "steady upbeat four on the floor pulse",
+        "lifting",
+        "bright plucked synth arpeggio",
+        "driving but clean"
+       ],
+       "negative_styles": [
+        "vocals",
+        "distorted bass"
+       ]
+      },
+      {
+       "duration_ms": 3000,
+       "text": "[Instrumental Breakdown]",
+       "positive_styles": [
+        "drums drop out",
+        "a breath",
+        "filtered pads",
+        "soft sub pulse only",
+        "spacious and calm"
+       ],
+       "negative_styles": [
+        "vocals",
+        "drums",
+        "risers"
+       ]
+      },
+      {
+       "duration_ms": 3500,
+       "text": "[Instrumental Groove]",
+       "positive_styles": [
+        "groove returns gently",
+        "airy open outdoor feel",
+        "light percussion",
+        "warm synth chords"
+       ],
+       "negative_styles": [
+        "vocals"
+       ]
+      },
+      {
+       "duration_ms": 6300,
+       "text": "[Instrumental Interlude]",
+       "positive_styles": [
+        "sparse and quiet",
+        "half-time feel",
+        "soft pads and a light pulse",
+        "lots of space in the mid range",
+        "calm focus"
+       ],
+       "negative_styles": [
+        "vocals",
+        "busy melody",
+        "loud drums"
+       ]
+      },
+      {
+       "duration_ms": 5000,
+       "text": "[Instrumental Peak]",
+       "positive_styles": [
+        "full energy",
+        "punchy clean drums",
+        "bouncy bassline",
+        "upbeat and confident",
+        "bright synth hook"
+       ],
+       "negative_styles": [
+        "vocals",
+        "harsh distortion"
+       ]
+      },
+      {
+       "duration_ms": 4500,
+       "text": "[Instrumental Outro]",
+       "positive_styles": [
+        "clean resolve",
+        "final sustained major chord",
+        "drums stop",
+        "gentle decay to silence"
+       ],
+       "negative_styles": [
+        "vocals",
+        "abrupt cut"
+       ]
+      }
+     ]
+    }
+   },
+   "command": "elevenlabs music compose --json \"$(cat requests/music-v3.json)\" -o music-bed-v3.mp3 -q",
+   "duration_s": 30.744,
+   "placement": {
+    "start_s": 0.0,
+    "gain_db": -0.7,
+    "automation": "low-pass crossfade 8.3-11.4 s; -6 dB through the Ask beat (14.6-21.5 s), another -6 dB under the voice"
+   }
+  },
+  "cues": [
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 6.17,
+    "gain_db": 6.0,
+    "cue": "tap: set done, check mark on the lens (6.16 s)"
+   },
+   {
+    "file": "sfx-collapse.mp3",
+    "start_s": 9.11,
+    "gain_db": -13.0,
+    "cue": "rest view collapses to the corner number (9.2 s)"
+   },
+   {
+    "file": "sfx-wind.mp3",
+    "start_s": 11.25,
+    "gain_db": 22.0,
+    "cue": "breeze under the golf walk"
+   },
+   {
+    "file": "sfx-wind.mp3",
+    "start_s": 15.9,
+    "gain_db": 22.0,
+    "cue": "breeze under the Ask beat"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 15.73,
+    "gain_db": 4.0,
+    "cue": "tap then hold: the golf menu opens"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 16.73,
+    "gain_db": 4.0,
+    "cue": "Ask chosen in the menu"
+   },
+   {
+    "file": "vo-ask.mp3",
+    "start_s": 17.4,
+    "gain_db": 9.0,
+    "cue": "wearer: How far to the hole?"
+   },
+   {
+    "file": "sfx-chime.mp3",
+    "start_s": 18.68,
+    "gain_db": -16.0,
+    "cue": "answer lands on the lens"
+   },
+   {
+    "file": "sfx-collapse.mp3",
+    "start_s": 20.15,
+    "gain_db": -16.0,
+    "cue": "answer folds back to the corner"
+   },
+   {
+    "file": "sfx-padel.mp3",
+    "start_s": 21.25,
+    "gain_db": 12.0,
+    "cue": "ball hits on the padel court"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 21.48,
+    "gain_db": 6.0,
+    "cue": "tap = point us, 30-15 -> 40-15 (21.44 s)"
+   },
+   {
+    "file": "sfx-padel.mp3",
+    "start_s": 23.6,
+    "gain_db": 10.0,
+    "cue": "ball hits on the padel court"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 24.09,
+    "gain_db": 6.0,
+    "cue": "swipe = point them, 40-30 (24.05 s)"
+   },
+   {
+    "file": "sfx-chime.mp3",
+    "start_s": 26.65,
+    "gain_db": -9.0,
+    "cue": "end card: the Next mark is stamped (26.6 s)"
+   }
+  ],
+  "mix": {
+   "script": "mix_v3.py",
+   "master": "loudnorm two-pass, I -14 LUFS, TP -2.2 dBTP (headroom for AAC)",
+   "measured_final": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 5.0,
+    "true_peak_dbtp": -1.4
+   },
+   "output": "../next-sport-9x16-v3-audio.mp4"
+  }
+ },
+ "v3_final": {
+  "music": {
+   "file": "music-bed-v3-ext.wav",
+   "made_from": "music-bed-v3.mp3: 0-8.0 s, then bars 4.0-8.0 s again, then 8.0 s to the end (12 ms crossfades); no new generation",
+   "automation": "low-pass crossfade 12.3-15.4 s; -6 dB through the Ask beat (15.1-22.0 s), another -6 dB under the voice"
+  },
+  "cues": [
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 6.17,
+    "gain_db": 6.0,
+    "cue": "tap: set done, check mark on the lens (6.16 s)"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 9.63,
+    "gain_db": 4.0,
+    "cue": "music beat: tap then hold opens the menu"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 10.98,
+    "gain_db": 4.0,
+    "cue": "music beat: Next track chosen"
+   },
+   {
+    "file": "sfx-collapse.mp3",
+    "start_s": 10.91,
+    "gain_db": -18.0,
+    "cue": "music beat: the now-playing line changes"
+   },
+   {
+    "file": "sfx-collapse.mp3",
+    "start_s": 12.41,
+    "gain_db": -13.0,
+    "cue": "rest view collapses to the corner number at the cut (12.5 s)"
+   },
+   {
+    "file": "sfx-wind.mp3",
+    "start_s": 15.25,
+    "gain_db": 22.0,
+    "cue": "breeze under the Ask beat (fairway)"
+   },
+   {
+    "file": "sfx-wind.mp3",
+    "start_s": 20.0,
+    "gain_db": 22.0,
+    "cue": "breeze under the golf walk"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 21.98,
+    "gain_db": 6.0,
+    "cue": "tap = stroke 2, the approach shot (21.95 s)"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 16.23,
+    "gain_db": 4.0,
+    "cue": "tap then hold: the golf menu opens"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 17.23,
+    "gain_db": 4.0,
+    "cue": "Ask chosen in the menu"
+   },
+   {
+    "file": "vo-ask.mp3",
+    "start_s": 17.65,
+    "gain_db": 9.0,
+    "cue": "wearer: How far to the hole?"
+   },
+   {
+    "file": "sfx-chime.mp3",
+    "start_s": 18.79,
+    "gain_db": -16.0,
+    "cue": "answer lands on the lens"
+   },
+   {
+    "file": "sfx-collapse.mp3",
+    "start_s": 20.69,
+    "gain_db": -16.0,
+    "cue": "answer folds back to the corner"
+   },
+   {
+    "file": "sfx-padel.mp3",
+    "start_s": 25.25,
+    "gain_db": 12.0,
+    "cue": "ball hits on the padel court"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 25.48,
+    "gain_db": 6.0,
+    "cue": "tap = point us, 30-15 -> 40-15 (25.44 s)"
+   },
+   {
+    "file": "sfx-padel.mp3",
+    "start_s": 27.6,
+    "gain_db": 10.0,
+    "cue": "ball hits on the padel court"
+   },
+   {
+    "file": "sfx-tick.mp3",
+    "start_s": 28.09,
+    "gain_db": 6.0,
+    "cue": "swipe = point them, 40-30 (28.05 s)"
+   },
+   {
+    "file": "sfx-chime.mp3",
+    "start_s": 30.65,
+    "gain_db": -9.0,
+    "cue": "end card: the Next mark is stamped (30.6 s)"
+   }
+  ],
+  "mix": {
+   "script": "mix_v3final.py",
+   "master": "loudnorm two-pass, I -14 LUFS, TP -2.2 dBTP",
+   "measured_final": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 5.3,
+    "true_peak_dbtp": -2.0
+   },
+   "output": "../next-sport-9x16-v3-audio.mp4"
+  }
+ }
+}

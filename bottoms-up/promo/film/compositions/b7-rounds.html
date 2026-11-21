@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Press Start 2P"; font-weight: 400; src: url("assets/fonts/press-start-2p-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Pixelify Sans"; font-weight: 400; src: url("assets/fonts/pixelify-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); }
+
+    #root { position: absolute; inset: 0; background: #0d0b1e; font-family: "Pixelify Sans", monospace; overflow: hidden;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+    .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bg-missing { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #1a1638; }
+    .bg-missing span { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; color: #f4f1de; opacity: 0.5;
+      font-family: "Press Start 2P"; font-size: 24px; }
+    .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .scan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px); }
+    .lens { position: absolute; left: 40px; top: 200px; width: 1000px; height: 500px; object-fit: contain; mix-blend-mode: screen; }
+    .lens-slot { position: absolute; left: 40px; top: 200px; width: 1000px; height: 500px; border: 4px dashed #3dff6e; opacity: 0.6; }
+    .lens-slot span { position: absolute; left: 0; right: 0; top: 230px; text-align: center; color: #3dff6e;
+      font-family: "Press Start 2P"; font-size: 24px; }
+    .hud { position: absolute; left: 90px; top: 220px; width: 900px; height: 450px; color: #3dff6e;
+      font-family: "Outfit", sans-serif; font-weight: 400; font-size: 48px; line-height: 1.2;
+      text-shadow: 0 0 16px rgba(61,255,110,0.6), 0 0 3px rgba(61,255,110,0.9); }
+    .hud .row { position: absolute; white-space: nowrap; }
+    .hud .dim { opacity: 0.72; }
+    .hud .xl { font-size: 88px; line-height: 1.1; }
+    .hud .xxl { font-size: 120px; line-height: 1.1; }
+    .hud .px { font-family: "Press Start 2P"; }
+    .hud .xxl .unit { font-size: 72px; }
+    .hud .list { position: absolute; left: 0; top: 0; width: 340px; height: 450px; box-sizing: border-box; padding: 10px 0;
+      border: 3px solid #3dff6e; border-radius: 16px; box-shadow: 0 0 16px rgba(61,255,110,0.35), inset 0 0 12px rgba(61,255,110,0.2); }
+    .hud .list p { font-size: 41px; line-height: 1.2; padding: 6px 24px; white-space: nowrap; }
+    .hud .list p.sel { margin: 0 8px; padding: 3px 13px; border: 3px solid #3dff6e; border-radius: 10px; }
+    .hud .tbl { font-size: 58px; }
+    .hud .tbl span { display: inline-block; }
+    .hud .tbl .c1 { width: 90px; }
+    .hud .tbl .c2 { width: 330px; }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Press Start 2P"; line-height: 1.2; }
+    .big p { text-shadow: 6px 6px 0 #000000, -2px -2px 0 #000000, 2px -2px 0 #000000, -2px 2px 0 #000000; }
+    .cap { position: absolute; left: 0; width: 1080px; top: 1040px; text-align: center; }
+    .cap p { display: inline-block; color: #f4f1de; font-weight: 700; font-size: 72px; line-height: 1.08; white-space: nowrap;
+      background: #1a1638; border: 4px solid #000000; box-shadow: 8px 8px 0 #000000; padding: 16px 32px 20px; }
+    .flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; box-sizing: border-box; border: 24px solid; }
+  </style>
+  <div id="root" data-composition-id="b7-rounds" data-width="1080" data-height="1920">
+    <video id="b7-rounds-bg" class="clip bg" style="width:1080px;height:1920px;left:-0px;top:-0px" src="assets/scenes/06-round-tray.mp4" data-start="0" data-duration="3.0" data-media-start="0.5" data-playback-rate="1.0" data-track-index="0" muted playsinline></video>
+    <div id="b7-rounds-scrim" class="clip scrim" style="background: linear-gradient(180deg, rgba(0,0,0,0.60) 0px, rgba(0,0,0,0.54) 700px, rgba(0,0,0,0) 900px, rgba(0,0,0,0) 960px, rgba(0,0,0,0.35) 1040px, rgba(0,0,0,0.35) 1300px, rgba(0,0,0,0) 1420px);" data-start="0" data-duration="3.0" data-track-index="1" data-layout-ignore></div>
+    <div id="b7-rounds-hud0" class="clip hud" data-start="0.0" data-duration="3.0" data-track-index="2" data-layout-ignore><p class="row dim" style="top:4px;left:0px">Rounds</p><p class="row xl" style="top:100px;left:0px">Next round: SAM</p><p class="row " style="top:260px;left:0px">ME 1 · SAM 0 · ALEX 1 · KIM 1</p><p class="row dim" style="top:386px;left:0px">tap = round bought</p></div>
+    <div id="b7-rounds-t0" class="clip big" style="top:780px" data-start="0.0" data-duration="3.0" data-track-index="3"><p style="color:#ffb000;font-size:56px">NEXT ROUND</p></div>
+    <div id="b7-rounds-c0" class="clip cap" data-start="0.2" data-duration="2.8" data-track-index="4"><p>It knows whose<br />round it is.</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b7-rounds-hud0", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "steps(2)" }, 0.01);
+    tl.fromTo("#b7-rounds-t0 p", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.12, ease: "steps(3)" }, 0.00);
+    tl.fromTo("#b7-rounds-c0 p", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.12, ease: "steps(3)" }, 0.24);
+    window.__timelines["b7-rounds"] = tl;
+  </script>
+</template>

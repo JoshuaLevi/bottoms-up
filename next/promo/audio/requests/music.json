@@ -1,0 +1,13 @@
+{
+  "model_id": "music_v2_5",
+  "composition_plan": {
+    "chunks": [
+      {"duration_ms": 3500, "text": "[Instrumental Intro]", "positive_styles": ["modern minimal electronic", "instrumental", "clean soft pulse", "warm analog pads", "calm anticipation", "sparse", "premium sports brand ad", "great production quality"], "negative_styles": ["vocals", "singing", "spoken words", "heavy drums"]},
+      {"duration_ms": 6800, "text": "[Instrumental Build]", "positive_styles": ["kick drum enters", "steady upbeat four on the floor pulse", "lifting", "bright plucked synth arpeggio", "driving but clean"], "negative_styles": ["vocals", "distorted bass"]},
+      {"duration_ms": 3300, "text": "[Instrumental Breakdown]", "positive_styles": ["drums drop out", "a breath", "filtered pads", "soft sub pulse only", "spacious and calm"], "negative_styles": ["vocals", "drums", "risers"]},
+      {"duration_ms": 4600, "text": "[Instrumental Groove]", "positive_styles": ["groove returns gently", "airy open outdoor feel", "light percussion", "warm synth chords"], "negative_styles": ["vocals"]},
+      {"duration_ms": 6300, "text": "[Instrumental Peak]", "positive_styles": ["full energy", "punchy clean drums", "bouncy bassline", "upbeat and confident", "bright synth hook"], "negative_styles": ["vocals", "harsh distortion"]},
+      {"duration_ms": 4500, "text": "[Instrumental Outro]", "positive_styles": ["clean resolve", "final sustained major chord", "drums stop", "gentle decay to silence"], "negative_styles": ["vocals", "abrupt cut"]}
+    ]
+  }
+}

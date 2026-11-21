@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--green);
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+    }
+    .t-line {
+      position: absolute;
+      left: 160px;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .t-line .w {
+      display: inline-block;
+    }
+    #t-head1, #t-head2 {
+      top: 262px;
+    }
+    #t-sub1, #t-sub2 {
+      top: 708px;
+    }
+    #t-slot {
+      position: absolute;
+      left: 160px;
+      top: 370px;
+      width: 1600px;
+      height: 300px;
+    }
+    #t-slot .box {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    #t-slot .word {
+      position: absolute;
+      left: 80px;
+      top: 0;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      color: var(--lens);
+      font-size: 160px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      text-shadow: 0 0 22px rgba(0, 255, 0, 0.45);
+    }
+    #t-slot .word .l {
+      display: inline-block;
+    }
+    #t-w5 {
+      gap: 44px;
+    }
+    #t-slot svg {
+      width: 156px;
+      height: 156px;
+      fill: var(--lens);
+      shape-rendering: crispEdges;
+      filter: drop-shadow(0 0 14px rgba(0, 255, 0, 0.45));
+    }
+  </style>
+  <div id="root" data-composition-id="tension" data-width="1920" data-height="1080">
+    <div id="t-head1" class="clip t-line" data-start="0.15" data-duration="5.5" data-track-index="1">
+      <span class="w">Even G2 runs one plug-in at a time</span>
+    </div>
+    <div id="t-sub1" class="clip t-line" data-start="2.15" data-duration="3.5" data-track-index="2">
+      <span class="w">Every</span> <span class="w">switch</span> <span class="w">closes</span> <span class="w">the</span> <span class="w">last</span> <span class="w">one</span>
+    </div>
+    <div id="t-head2" class="clip t-line" data-start="5.78" data-duration="2.87" data-track-index="1">
+      <span class="w">The whole gym in one plug-in</span>
+    </div>
+    <div id="t-sub2" class="clip t-line" data-start="6.25" data-duration="2.4" data-track-index="2">
+      <span class="w">What</span> <span class="w">now,</span> <span class="w">and</span> <span class="w">for</span> <span class="w">how</span> <span class="w">long.</span>
+    </div>
+    <div id="t-slot" class="clip" data-start="0.5" data-duration="8.7" data-track-index="0" data-layout-allow-overflow>
+      <div class="box">
+        <div id="t-w1" class="word"><span class="l">T</span><span class="l">i</span><span class="l">m</span><span class="l">e</span><span class="l">r</span></div>
+        <div id="t-w2" class="word"><span class="l">W</span><span class="l">o</span><span class="l">r</span><span class="l">k</span><span class="l">o</span><span class="l">u</span><span class="l">t</span><span class="l">&nbsp;</span><span class="l">l</span><span class="l">o</span><span class="l">g</span></div>
+        <div id="t-w3" class="word"><span class="l">M</span><span class="l">u</span><span class="l">s</span><span class="l">i</span><span class="l">c</span></div>
+        <div id="t-w4" class="word"><span class="l">B</span><span class="l">o</span><span class="l">d</span><span class="l">y</span><span class="l">&nbsp;</span><span class="l">s</span><span class="l">t</span><span class="l">a</span><span class="l">t</span><span class="l">s</span></div>
+        <div id="t-w5" class="word">
+          <svg viewBox="4 4 16 16" aria-hidden="true"><g class="px"><rect x="4" y="4" width="1.02" height="16"/></g><g class="px"><rect x="5" y="4" width="1.02" height="16"/></g><g class="px"><rect x="6" y="6" width="1.02" height="12"/></g><g class="px"><rect x="7" y="6" width="1.02" height="12"/></g><g class="px"><rect x="8" y="8" width="1.02" height="8"/></g><g class="px"><rect x="9" y="8" width="1.02" height="8"/></g><g class="px"><rect x="10" y="10" width="1.02" height="4"/></g><g class="px"><rect x="11" y="10" width="1.02" height="4"/></g><g class="px"><rect x="16" y="4" width="1.02" height="16"/></g><g class="px"><rect x="17" y="4" width="1.02" height="16"/></g><g class="px"><rect x="18" y="4" width="1.02" height="16"/></g><g class="px"><rect x="19" y="4" width="1.02" height="16"/></g></svg>
+          <span>Next</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const lineIn = (sel, at) => tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at);
+    const lineOut = (sel, at) => tl.to(sel + " .w", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, at);
+    const typeIn = (sel, at) => tl.fromTo(sel + " .l", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.035 }, at);
+    // An app closing: the line collapses like a display switching off.
+    const close = (sel, at) => {
+      tl.to(sel, { scaleY: 0.04, duration: 0.12, ease: "power2.in", transformOrigin: "50% 50%" }, at);
+      tl.to(sel, { scaleX: 0, duration: 0.1, ease: "power2.in" }, at + 0.12);
+      tl.set(sel, { opacity: 0 }, at + 0.22);
+    };
+
+    lineIn("#t-head1", 0.2);
+    tl.fromTo("#t-slot .box", { scaleY: 0.02, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.4, ease: "expo.out" }, 0.55);
+    typeIn("#t-w1", 0.95);
+    close("#t-w1", 1.95);
+    tl.fromTo("#t-sub1 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067 }, 2.2);
+    typeIn("#t-w2", 2.25);
+    close("#t-w2", 3.3);
+    typeIn("#t-w3", 3.55);
+    close("#t-w3", 4.3);
+    typeIn("#t-w4", 4.55);
+    close("#t-w4", 5.3);
+    lineOut("#t-head1", 5.3);
+    lineOut("#t-sub1", 5.3);
+
+    // Next takes the slot and stays.
+    tl.fromTo("#t-w5", { opacity: 0, scale: 1.08, filter: "blur(10px)", transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 5.58);
+    lineIn("#t-head2", 5.82);
+    tl.fromTo("#t-sub2 .w", { opacity: 0.18 }, { opacity: 1, duration: 0.1, stagger: 0.09 }, 6.3);
+    lineOut("#t-head2", 8.45);
+    lineOut("#t-sub2", 8.45);
+
+    // Zoom through the slot into the lens.
+    tl.to("#t-slot .box", { x: 0, y: 20, scale: 4.6, duration: 0.55, ease: "power3.in", transformOrigin: "50% 50%" }, 8.6);
+    tl.to("#t-w5", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.85);
+    for (const id of ["#t-w1", "#t-w2", "#t-w3", "#t-w4", "#t-w5"]) tl.set(id, { opacity: 0 }, 0);
+    tl.set("#t-w1", { opacity: 1 }, 0.95);
+    tl.set("#t-w2", { opacity: 1 }, 2.25);
+    tl.set("#t-w3", { opacity: 1 }, 3.55);
+    tl.set("#t-w4", { opacity: 1 }, 4.55);
+    window.__timelines["tension"] = tl;
+  </script>
+</template>

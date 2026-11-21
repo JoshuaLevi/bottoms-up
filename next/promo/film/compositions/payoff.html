@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      font-family: "Inter", sans-serif;
+    }
+    .q-lens {
+      position: absolute;
+      left: 182px;
+      top: 70px;
+      width: 1555px;
+      height: 778px;
+    }
+    .q-cap {
+      position: absolute;
+      left: 198px;
+      top: 896px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .q-cap i {
+      display: block;
+      width: 6px;
+      height: 48px;
+      background: var(--lens);
+    }
+    .q-cap p {
+      color: var(--paper);
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .q-cap .w {
+      display: inline-block;
+    }
+    #q-flood .fill {
+      position: absolute;
+      left: 198px;
+      top: 897px;
+      width: 6px;
+      height: 48px;
+      background: var(--lens);
+    }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
+    <video id="q-v1" class="clip q-lens" src="assets/lens/c07-packs.mp4" data-start="0" data-duration="2.333" data-track-index="0" muted playsinline></video>
+    <video id="q-v2" class="clip q-lens" src="assets/lens/c08-backflush.mp4" data-start="2.333" data-duration="0.9" data-track-index="0" muted playsinline></video>
+    <video id="q-v3" class="clip q-lens" src="assets/lens/c09-pallet.mp4" data-start="3.233" data-duration="0.9" data-track-index="0" muted playsinline></video>
+    <video id="q-v4" class="clip q-lens" src="assets/lens/c10-v60.mp4" data-start="4.133" data-duration="0.9" data-track-index="0" muted playsinline></video>
+    <video id="q-v5" class="clip q-lens" src="assets/lens/c11-intervals.mp4" data-start="5.033" data-duration="0.9" data-track-index="0" muted playsinline></video>
+    <video id="q-v6" class="clip q-lens" src="assets/lens/c12-pomodoro.mp4" data-start="5.933" data-duration="0.917" data-track-index="0" muted playsinline></video>
+
+    <div id="q-c1" class="clip q-cap" data-start="0" data-duration="2.333" data-track-index="1">
+      <i></i><p><span class="w">Pick</span> <span class="w">a</span> <span class="w">pack</span> <span class="w">on</span> <span class="w">the</span> <span class="w">lens</span></p>
+    </div>
+    <div id="q-c2" class="clip q-cap" data-start="2.333" data-duration="4.517" data-track-index="1">
+      <i></i><p><span class="w">Same</span> <span class="w">engine:</span> <span class="w">work,</span> <span class="w">kitchen,</span> <span class="w">run,</span> <span class="w">focus</span></p>
+    </div>
+    <div id="q-flood" class="clip" data-start="6.3" data-duration="0.55" data-track-index="2" data-layout-ignore><div class="fill"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const wordsIn = (sel, at) =>
+      tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, at);
+    wordsIn("#q-c1", 0.1);
+    tl.to("#q-c1 p", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.17);
+    wordsIn("#q-c2", 2.38);
+    // The caption's green bar floods the frame and carries the film into the claim.
+    tl.fromTo(
+      "#q-flood .fill",
+      { x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: "0 0", backgroundColor: "#00ff00" },
+      { x: -198, y: -897, scaleX: 320, scaleY: 22.5, backgroundColor: "#25e862", duration: 0.5, ease: "power2.inOut" },
+      6.32,
+    );
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

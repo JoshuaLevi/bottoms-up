@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; font-family: "Inter", sans-serif; overflow: hidden; }
+    .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .hud { position: absolute; left: 70px; width: 940px; height: 645px; mix-blend-mode: screen; opacity: 0.94; }
+    .cap { position: absolute; left: 120px; top: 1000px; width: 660px; }
+    .cap p { color: #fff; font-size: 78px; font-weight: 800; line-height: 1.04; letter-spacing: -0.03em;
+      white-space: nowrap; text-shadow: 0 2px 22px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.35); }
+    .cap .w { display: inline-block; }
+    .label { position: absolute; left: 120px; color: rgba(255,255,255,0.88); font-size: 34px; font-weight: 600;
+      letter-spacing: 0.01em; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <video id="s2-bg" class="clip bg" src="assets/scenes/02-walk-in.mp4" data-start="0" data-duration="2.4" data-media-start="1.2" data-playback-rate="1.0" data-track-index="0" muted playsinline></video>
+    <div id="s2-scrim" class="clip scrim" style="background: linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.00) 40%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.42) 56%, rgba(0,0,0,0.42) 66%, rgba(0,0,0,0) 76%);" data-start="0" data-duration="2.4" data-track-index="1" data-layout-ignore></div>
+    <div id="s2-c0" class="clip cap" data-start="0.0" data-duration="2.4" data-track-index="3"><p><span class="w">Your</span> <span class="w">workout</span> <span class="w">is</span><br /><span class="w">on</span> <span class="w">your</span> <span class="w">glasses.</span></p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-c0 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power2.out" }, 0.06);
+    tl.to("#s2-c0 p", { opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power2.in" }, 2.25);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--green);
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+    }
+    #k-claim {
+      position: absolute;
+      left: 160px;
+      top: 452px;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    #k-claim .w {
+      display: inline-block;
+    }
+    #k-lock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+    }
+    #k-lock svg {
+      width: 176px;
+      height: 176px;
+      fill: var(--ink);
+      shape-rendering: crispEdges;
+    }
+    #k-lock .name {
+      font-size: 190px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    #k-tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 600px;
+      text-align: center;
+      font-size: 60px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    #k-tag .w {
+      display: inline-block;
+    }
+    #k-status {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 846px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 500;
+    }
+    #k-status span {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="k-claim" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <span class="w">The</span> <span class="w">phone</span> <span class="w">stays</span> <span class="w">in</span> <span class="w">the</span> <span class="w">locker.</span>
+    </div>
+    <div id="k-lock" class="clip" data-start="3.2" data-duration="4.45" data-track-index="1">
+      <svg viewBox="4 4 16 16" aria-hidden="true"><g class="px"><rect x="4" y="4" width="1.02" height="16"/></g><g class="px"><rect x="5" y="4" width="1.02" height="16"/></g><g class="px"><rect x="6" y="6" width="1.02" height="12"/></g><g class="px"><rect x="7" y="6" width="1.02" height="12"/></g><g class="px"><rect x="8" y="8" width="1.02" height="8"/></g><g class="px"><rect x="9" y="8" width="1.02" height="8"/></g><g class="px"><rect x="10" y="10" width="1.02" height="4"/></g><g class="px"><rect x="11" y="10" width="1.02" height="4"/></g><g class="px"><rect x="16" y="4" width="1.02" height="16"/></g><g class="px"><rect x="17" y="4" width="1.02" height="16"/></g><g class="px"><rect x="18" y="4" width="1.02" height="16"/></g><g class="px"><rect x="19" y="4" width="1.02" height="16"/></g></svg>
+      <span class="name">Next</span>
+    </div>
+    <div id="k-tag" class="clip" data-start="3.2" data-duration="4.45" data-track-index="2">
+      <span class="w">What</span> <span class="w">now,</span> <span class="w">and</span> <span class="w">for</span> <span class="w">how</span> <span class="w">long.</span>
+    </div>
+    <div id="k-status" class="clip" data-start="3.2" data-duration="4.45" data-track-index="3">
+      <span>An Even Hub app for Even G2 &nbsp;&middot;&nbsp; private beta, verified in the simulator</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k-claim .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.2);
+    tl.to("#k-claim .w", { opacity: 0, filter: "blur(10px)", duration: 0.18, stagger: 0.03, ease: "power2.in" }, 2.85);
+    // The mark is stamped column by column, the way the lens draws it.
+    tl.fromTo("#k-lock .px", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.035 }, 3.2);
+    tl.fromTo("#k-lock .name", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "expo.out" }, 3.55);
+    tl.fromTo("#k-tag .w", { opacity: 0.15 }, { opacity: 1, duration: 0.1, stagger: 0.09 }, 3.9);
+    tl.fromTo("#k-status span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 4.25);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

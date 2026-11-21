@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; font-family: "Inter", sans-serif; overflow: hidden; }
+    .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .hud { position: absolute; left: 40px; width: 1000px; height: 500px; mix-blend-mode: screen; opacity: 0.94; }
+    .hudwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: screen; }
+    .hudwrap .hud { mix-blend-mode: normal; }
+    .cap { position: absolute; left: 120px; top: 1000px; width: 660px; }
+    .cap p { color: #fff; font-size: 78px; font-weight: 800; line-height: 1.04; letter-spacing: -0.03em;
+      white-space: nowrap; text-shadow: 0 2px 22px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.35); }
+    .cap .w { display: inline-block; }
+    .label { position: absolute; left: 120px; color: rgba(255,255,255,0.88); font-size: 34px; font-weight: 600;
+      letter-spacing: 0.01em; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <video id="s1-bg" class="clip bg" style="width:1080px;height:1920px;left:-0px;top:-0px" src="assets/scenes/02-walk-in.mp4" data-start="0" data-duration="3.0" data-media-start="1.0" data-playback-rate="1.0" data-track-index="0" muted playsinline></video>
+    <div id="s1-scrim" class="clip scrim" style="background: linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.00) 40%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.42) 56%, rgba(0,0,0,0.42) 66%, rgba(0,0,0,0) 76%);" data-start="0" data-duration="3.0" data-track-index="1" data-layout-ignore></div>
+    <div id="s1-c0" class="clip cap" style="top:1000px" data-start="0.0" data-duration="3.0" data-track-index="3"><p><span class="w">Phone</span> <span class="w">down.</span><br /><span class="w">Eyes</span> <span class="w">up.</span></p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#s1-c0 p", { opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power2.in" }, 2.85);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

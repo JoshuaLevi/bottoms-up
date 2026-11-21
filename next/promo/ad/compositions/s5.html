@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; font-family: "Inter", sans-serif; overflow: hidden; }
+    .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .hud { position: absolute; left: 70px; width: 940px; height: 645px; mix-blend-mode: screen; opacity: 0.94; }
+    .cap { position: absolute; left: 120px; top: 1000px; width: 660px; }
+    .cap p { color: #fff; font-size: 78px; font-weight: 800; line-height: 1.04; letter-spacing: -0.03em;
+      white-space: nowrap; text-shadow: 0 2px 22px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.35); }
+    .cap .w { display: inline-block; }
+    .label { position: absolute; left: 120px; color: rgba(255,255,255,0.88); font-size: 34px; font-weight: 600;
+      letter-spacing: 0.01em; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <video id="s5-bg" class="clip bg" src="assets/scenes/03-bench-pov.mp4" data-start="0" data-duration="3.5" data-media-start="1.5" data-playback-rate="1.0" data-track-index="0" muted playsinline></video>
+    <div id="s5-scrim" class="clip scrim" style="background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.42) 56%, rgba(0,0,0,0.42) 66%, rgba(0,0,0,0) 76%);" data-start="0" data-duration="3.5" data-track-index="1" data-layout-ignore></div>
+    <video id="s5-a04-ff" class="clip hud" style="top:200px" src="assets/hud/a04-ff.mp4" data-start="0.0" data-duration="1.2" data-track-index="2" muted playsinline></video>
+    <video id="s5-a04-set2" class="clip hud" style="top:200px" src="assets/hud/a04-set2.mp4" data-start="1.2" data-duration="2.3" data-track-index="2" muted playsinline></video>
+    <div id="s5-c0" class="clip cap" data-start="0.0" data-duration="3.5" data-track-index="3"><p><span class="w">Next</span> <span class="w">set,</span><br /><span class="w">right</span> <span class="w">on</span> <span class="w">time.</span></p></div>
+    <div id="s5-label" class="clip label" style="top:852px" data-start="0.0" data-duration="1.2" data-track-index="4">sped up</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-c0 .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power2.out" }, 0.06);
+    tl.to("#s5-c0 p", { opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power2.in" }, 3.35);
+    tl.fromTo("#s5-label", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.05);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

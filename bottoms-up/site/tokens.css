@@ -1,0 +1,145 @@
+/*
+ * Bottoms Up brand tokens: 8-bit arcade cabinet.
+ * Font URLs are relative to this file, so keep fonts/ next to it when copying.
+ * Hard pixel edges everywhere: no blur, no soft shadows, no gradients except the scanlines.
+ */
+
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/press-start-2p-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/pixelify-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/pixelify-sans-latin-700-normal.woff2') format('woff2');
+}
+
+/* Pixelify Sans draws its "fi" ligature like a capital A ("afAliated"), so ligatures stay off everywhere. */
+html { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+
+:root {
+  /* Palette: use exactly these. */
+  --bu-night: #0d0b1e;   /* page background */
+  --bu-cabinet: #1a1638; /* surfaces, cards, panels */
+  --bu-ink: #f4f1de;     /* text */
+  --bu-beer: #ffb000;    /* primary accent */
+  --bu-foam: #fff3c4;    /* highlight on beer, foam */
+  --bu-water: #29d3ff;   /* water, the 1UP */
+  --bu-hot: #ff3d8b;     /* alerts, high score */
+  --bu-lens: #3dff6e;    /* anything that imitates the glasses display, always on pure black */
+  --bu-outline: #000000; /* outlines and hard shadows */
+
+  /* Fonts. Press Start 2P for headings, scores and buttons; Pixelify Sans for body text. */
+  --bu-font-display: 'Press Start 2P', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --bu-font-body: 'Pixelify Sans', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --bu-font-legal: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Press Start 2P is drawn on an 8 px grid: keep its size a multiple of 8 for crisp edges. */
+  --bu-size-display-s: 8px;
+  --bu-size-display-m: 16px;
+  --bu-size-display-l: 24px;
+  --bu-size-display-xl: 32px;
+  --bu-size-body: 18px;
+
+  /* Pixel primitives. */
+  --bu-px: 4px;                 /* one "art pixel" for borders and shadows */
+  --bu-border: 4px solid var(--bu-outline);
+  --bu-shadow: 4px 4px 0 0 var(--bu-outline);
+  --bu-shadow-lift: 8px 8px 0 0 var(--bu-outline);
+  --bu-blink-period: 1.1s;
+}
+
+/* Chunky 4 px border with a hard offset shadow. */
+.bu-pixel-box {
+  border: var(--bu-border);
+  box-shadow: var(--bu-shadow);
+  border-radius: 0;
+  background: var(--bu-cabinet);
+  color: var(--bu-ink);
+}
+
+/* Arcade button: press moves it into its shadow. */
+.bu-pixel-button {
+  font-family: var(--bu-font-display);
+  font-size: var(--bu-size-display-m);
+  line-height: 1;
+  text-transform: uppercase;
+  padding: 16px 20px;
+  border: var(--bu-border);
+  border-radius: 0;
+  box-shadow: var(--bu-shadow);
+  background: var(--bu-beer);
+  color: var(--bu-outline);
+  cursor: pointer;
+}
+.bu-pixel-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.bu-pixel-button:focus-visible {
+  outline: 4px solid var(--bu-water);
+  outline-offset: 4px;
+}
+
+/* Sprites and drawn art: never smooth. */
+.bu-sprite,
+img.bu-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* CRT scanlines: the only gradient allowed. Put on a positioned element. */
+.bu-scanlines {
+  position: relative;
+  isolation: isolate;
+}
+.bu-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 2px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+
+/* The glasses display imitation: lens green on pure black. */
+.bu-lens {
+  background: #000000;
+  color: var(--bu-lens);
+  font-family: var(--bu-font-display);
+}
+
+/* INSERT COIN style prompt: hard on/off blink, no fade. */
+@keyframes bu-blink {
+  0%, 49.999% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.bu-blink {
+  animation: bu-blink var(--bu-blink-period) steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bu-blink {
+    animation: none;
+    opacity: 1;
+  }
+}

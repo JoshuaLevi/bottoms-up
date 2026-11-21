@@ -1,0 +1,4 @@
+{
+ "source": "capture/music stills (?music=demo stand-in, made-up track names): now playing 0-1.2 s, menu with Next track 1.2-2.6 s, after the skip 2.6-4.0 s",
+ "audio": {"menu": 1.2, "select": 2.55, "track": 2.6}
+}

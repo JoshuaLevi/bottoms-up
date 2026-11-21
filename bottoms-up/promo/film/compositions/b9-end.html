@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Press Start 2P"; font-weight: 400; src: url("assets/fonts/press-start-2p-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Pixelify Sans"; font-weight: 400; src: url("assets/fonts/pixelify-sans-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Pixelify Sans"; font-weight: 700; src: url("assets/fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); }
+
+    #root { position: absolute; inset: 0; background: #0d0b1e; font-family: "Pixelify Sans", monospace; overflow: hidden;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+    .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bg-missing { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #1a1638; }
+    .bg-missing span { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; color: #f4f1de; opacity: 0.5;
+      font-family: "Press Start 2P"; font-size: 24px; }
+    .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .scan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px); }
+    .lens { position: absolute; left: 40px; top: 200px; width: 1000px; height: 500px; object-fit: contain; mix-blend-mode: screen; }
+    .lens-slot { position: absolute; left: 40px; top: 200px; width: 1000px; height: 500px; border: 4px dashed #3dff6e; opacity: 0.6; }
+    .lens-slot span { position: absolute; left: 0; right: 0; top: 230px; text-align: center; color: #3dff6e;
+      font-family: "Press Start 2P"; font-size: 24px; }
+    .hud { position: absolute; left: 90px; top: 220px; width: 900px; height: 450px; color: #3dff6e;
+      font-family: "Outfit", sans-serif; font-weight: 400; font-size: 48px; line-height: 1.2;
+      text-shadow: 0 0 16px rgba(61,255,110,0.6), 0 0 3px rgba(61,255,110,0.9); }
+    .hud .row { position: absolute; white-space: nowrap; }
+    .hud .dim { opacity: 0.72; }
+    .hud .xl { font-size: 88px; line-height: 1.1; }
+    .hud .xxl { font-size: 120px; line-height: 1.1; }
+    .hud .px { font-family: "Press Start 2P"; }
+    .hud .xxl .unit { font-size: 72px; }
+    .hud .list { position: absolute; left: 0; top: 0; width: 340px; height: 450px; box-sizing: border-box; padding: 10px 0;
+      border: 3px solid #3dff6e; border-radius: 16px; box-shadow: 0 0 16px rgba(61,255,110,0.35), inset 0 0 12px rgba(61,255,110,0.2); }
+    .hud .list p { font-size: 41px; line-height: 1.2; padding: 6px 24px; white-space: nowrap; }
+    .hud .list p.sel { margin: 0 8px; padding: 3px 13px; border: 3px solid #3dff6e; border-radius: 10px; }
+    .hud .tbl { font-size: 58px; }
+    .hud .tbl span { display: inline-block; }
+    .hud .tbl .c1 { width: 90px; }
+    .hud .tbl .c2 { width: 330px; }
+    .big { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Press Start 2P"; line-height: 1.2; }
+    .big p { text-shadow: 6px 6px 0 #000000, -2px -2px 0 #000000, 2px -2px 0 #000000, -2px 2px 0 #000000; }
+    .cap { position: absolute; left: 0; width: 1080px; top: 1040px; text-align: center; }
+    .cap p { display: inline-block; color: #f4f1de; font-weight: 700; font-size: 72px; line-height: 1.08; white-space: nowrap;
+      background: #1a1638; border: 4px solid #000000; box-shadow: 8px 8px 0 #000000; padding: 16px 32px 20px; }
+    .flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; box-sizing: border-box; border: 24px solid; }
+
+    #b9-end-mug { position: absolute; left: 0; right: 0; top: 330px; height: 300px; display: flex; justify-content: center; align-items: flex-end; }
+    .mug-fallback { width: 160px; height: 200px; background: #ffb000; border: 12px solid #000000; box-shadow: 12px 12px 0 #000000;
+      border-top: 48px solid #fff3c4; position: relative; }
+    .mug-fallback::after { content: ""; position: absolute; right: -76px; top: 24px; width: 48px; height: 88px; border: 16px solid #000000; border-left: 0; }
+    #b9-end-word { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
+    #b9-end-word .word { font-family: "Press Start 2P"; font-size: 112px; line-height: 1.15; color: #ffb000;
+      text-shadow: 8px 8px 0 #000000, -4px -4px 0 #000000, 4px -4px 0 #000000, -4px 4px 0 #000000; }
+    #b9-end-for { position: absolute; left: 0; right: 0; top: 930px; text-align: center; color: #f4f1de;
+      font-family: "Press Start 2P"; font-size: 40px; }
+    #b9-end-coin { position: absolute; left: 0; right: 0; top: 1015px; text-align: center; color: #29d3ff;
+      font-family: "Press Start 2P"; font-size: 32px; }
+    #b9-end-legal { position: absolute; left: 0; right: 0; top: 1095px; text-align: center; color: #f4f1de; opacity: 0.9;
+      font-family: "Pixelify Sans"; font-weight: 400; font-size: 38px; line-height: 1.3; }
+    #b9-end-note { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; color: #f4f1de; opacity: 0.6;
+      font-family: "Pixelify Sans"; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="b9-end" data-width="1080" data-height="1920">
+    <div id="b9-end-scan" class="clip scan" data-start="0" data-duration="3.5" data-track-index="1" data-layout-ignore></div>
+    <div id="b9-end-word" class="clip" data-start="0.1" data-duration="3.40" data-track-index="3"><div class="word-in"><img src="assets/brand/wordmark.png" alt="Bottoms Up" style="width:912px;image-rendering:pixelated" /></div></div>
+    <div id="b9-end-for" class="clip" data-start="0.5" data-duration="3.00" data-track-index="4"><p>for Even G2</p></div>
+    <div id="b9-end-coin" class="clip" data-start="0.8" data-duration="2.70" data-track-index="5"><p>WATER = 1UP</p></div>
+    <div id="b9-end-legal" class="clip" data-start="0.6" data-duration="2.90" data-track-index="6">
+      <p>For fun. Drink responsibly. 18+.<br />Not affiliated with Even Realities.</p></div>
+    <div id="b9-end-note" class="clip" data-start="0.8" data-duration="2.70" data-track-index="7"><p>Lens display simulated.</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b9-end-word .word-in", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "steps(10)" }, 0.1);
+    tl.fromTo("#b9-end-for p", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "steps(2)" }, 0.5);
+    tl.fromTo("#b9-end-legal p", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "steps(2)" }, 0.6);
+    tl.fromTo("#b9-end-coin p", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.8);
+    for (let t = 1.5; t < 3.4; t += 0.6) { tl.set("#b9-end-coin p", { opacity: 0 }, t); tl.set("#b9-end-coin p", { opacity: 1 }, Math.min(t + 0.25, 3.45)); }
+    tl.fromTo("#b9-end-note p", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.8);
+    window.__timelines["b9-end"] = tl;
+  </script>
+</template>

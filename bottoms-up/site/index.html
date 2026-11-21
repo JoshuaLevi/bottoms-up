@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottoms Up · Every round counts. Water is the 1UP.</title>
+<meta name="description" content="A joke app for a night out on Even G2 smart glasses: it counts your drinks, makes you drink water in between, times your chug with a head tilt and knows whose round it is. Private beta on Even Hub.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b1e">
+<meta property="og:title" content="Bottoms Up · Every round counts. Water is the 1UP.">
+<meta property="og:description" content="An 8-bit arcade cabinet for your night out, on Even G2 smart glasses. Counts drinks, makes you drink water, times your chug.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hud" aria-label="Score bar">
+  <div class="wrap hud__row">
+    <p class="hud__cell"><span class="hud__label">1UP</span> <span class="hud__value">H2O 03</span></p>
+    <p class="hud__cell hud__cell--mid"><span class="hud__label">HIGH SCORE</span> <span class="hud__value">4.21 S</span></p>
+    <p class="hud__cell hud__cell--end"><span class="hud__label">CREDIT</span> <span class="hud__value">00</span></p>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__mark">
+        <img class="px mark mark--stacked" src="/img/wordmark-stacked.png" width="57" height="40" alt="Bottoms Up">
+      </h1>
+      <p class="tagline">Every round counts. Water is the 1UP.</p>
+      <p class="hero__actions"><a class="bu-pixel-button" href="#practice">Practice a chug</a></p>
+      <div class="status bu-pixel-box">
+        <p class="status__line"><span class="status__dot" aria-hidden="true"></span>Private beta on Even Hub</p>
+        <p class="status__note">No store link yet. Until then: watch the trailer, or practice your chug below.</p>
+        <p class="status__coin bu-blink" aria-hidden="true">INSERT COIN</p>
+      </div>
+      <p class="pitch">Bottoms Up turns your Even G2 glasses into a pocket arcade for a night out: it counts your drinks, makes you drink water in between, times your chug with a tilt of your head and keeps track of whose round it is.</p>
+
+      <figure class="lens lens--hero">
+        <!-- LENS MOCK lens-home: the main page. To use a real 576 x 288 screenshot, replace the one .lens-sim line below with:
+             <img class="lens-shot" src="/img/lens/home.png" width="576" height="288" alt="Lens: the main page with the drink list, Tonight: drinks 2, water 2, next round SAM"> -->
+        <div class="lens-screen" id="lens-home">
+          <div class="lens-sim lens-sim--home" role="img" aria-label="Lens: the main page with the drink list, Tonight: drinks 2, water 2, next round SAM"><ul class="ls-list"><li class="is-sel">Beer</li><li>Wine</li><li>Shot</li><li>Cocktail</li><li>Water</li><li>Chug a beer</li><li>Rounds</li></ul><div class="ls-side"><p class="ls-dim">Tonight</p><p>Drinks 2</p><p>Water 2</p><p class="ls-gap">Next round: SAM</p><p class="ls-dim ls-foot">tap = log</p></div></div>
+        </div>
+        <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The main page. Scroll, tap, done. <small class="fineprint">Lens display simulated.</small></figcaption>
+      </figure>
+    </div>
+
+    <div class="hero__film" id="trailer">
+      <h2 class="vh">Trailer</h2>
+      <div class="film">
+        <!-- The trailer: its file names live only here (poster + source). -->
+        <video class="film__video" data-auto muted playsinline loop controls preload="none" poster="/media/bottoms-up-poster.jpg" width="720" height="1280" aria-label="Bottoms Up trailer: a night out with the glasses, logging a beer, the water break as the 1UP, a 4.21 second chug, the high-score table, the next round and GAME OVER, go home.">
+          <source src="/media/bottoms-up-promo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <button class="soundbtn" type="button" data-sound="off" aria-pressed="false" hidden>Tap for sound</button>
+      <p class="film__note">29 seconds, with sound. Background scenes are AI-generated; the lens is simulated.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="counter" aria-labelledby="counter-title">
+  <div class="wrap stage__grid">
+    <div class="stage__copy">
+      <h2 id="counter-title" class="stage__title"><span class="drain px" aria-hidden="true"></span>Drink counter</h2>
+      <p class="lead">Log a beer, wine, shot or cocktail with a tap. The night closes itself after eight quiet hours, and old nights go to the history.</p>
+      <ul class="drinks" aria-label="Drink types">
+        <li><img class="px s4" src="/img/mug-4.png" width="16" height="16" alt=""><span>Beer</span></li>
+        <li><img class="px s4" src="/img/wine.png" width="16" height="16" alt=""><span>Wine</span></li>
+        <li><img class="px s4" src="/img/shot.png" width="16" height="16" alt=""><span>Shot</span></li>
+        <li><img class="px s4" src="/img/cocktail.png" width="16" height="16" alt=""><span>Cocktail</span></li>
+        <li><img class="px s4" src="/img/water.png" width="16" height="16" alt=""><span>Water</span></li>
+      </ul>
+      <p>Leave it alone for a few seconds and the lens goes quiet: one small number in the top corner, plus H2O when you owe a water.</p>
+    </div>
+    <figure class="lens">
+      <!-- LENS MOCK lens-logged: right after logging a beer. Real shot: replace the .lens-sim line with
+           <img class="lens-shot" src="/img/lens/logged.png" width="576" height="288" alt="Lens: +1 Beer, 3 tonight, water owed 1"> -->
+      <div class="lens-screen" id="lens-logged">
+        <div class="lens-sim" role="img" aria-label="Lens: +1 Beer, 3 tonight, water owed 1"><p class="ls-xl">+1 Beer</p><p>3 tonight</p><p class="ls-dim ls-foot">Water owed 1</p></div>
+      </div>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> One tap, one beer. The water is already on the tab.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stage stage--water" id="water" aria-labelledby="water-title">
+  <div class="wrap stage__grid stage__grid--flip">
+    <div class="stage__copy">
+      <h2 id="water-title" class="stage__title stage__title--water"><img class="px s3" src="/img/heart.png" width="16" height="16" alt="">Water is the 1UP</h2>
+      <p class="lead">After every drink the lens asks for a glass of water. Say later and it remembers, and so does the HYDRATE reminder.</p>
+      <dl class="rules">
+        <div><dt>Tap</dt><dd>Water done. Extra life collected.</dd></div>
+        <div><dt>Double tap</dt><dd>Later. The water stays owed, and the next drink gets a comment.</dd></div>
+        <div><dt>Hydrate</dt><dd>No water for 15, 20 or 30 minutes (your pick, or off) and HYDRATE shows up on the lens.</dd></div>
+      </dl>
+    </div>
+    <div class="lens-pair">
+      <figure class="lens">
+        <!-- LENS MOCK lens-water: the water prompt after a drink. Real shot: replace the .lens-sim line with
+             <img class="lens-shot" src="/img/lens/water.png" width="576" height="288" alt="Lens: Water break. One glass before the next. tap = done, double tap = later"> -->
+        <div class="lens-screen" id="lens-water">
+          <div class="lens-sim" role="img" aria-label="Lens: Water break. One glass before the next. tap = done, double tap = later"><p class="ls-xl">Water break</p><p>One glass before the next.</p><p class="ls-dim ls-foot">tap = done · double tap = later</p></div>
+        </div>
+        <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The ask.</figcaption>
+      </figure>
+      <figure class="lens">
+        <!-- LENS MOCK lens-1up: after logging the water. Real shot: replace the .lens-sim line with
+             <img class="lens-shot" src="/img/lens/1up.png" width="576" height="288" alt="Lens: 1UP. Water 3, owed 0. Drinks 3 tonight"> -->
+        <div class="lens-screen" id="lens-1up">
+          <div class="lens-sim" role="img" aria-label="Lens: 1UP. Water 3, owed 0. Drinks 3 tonight"><p class="ls-xl">1UP</p><p>Water 3 · owed 0</p><p class="ls-dim ls-foot">Drinks 3 tonight</p></div>
+        </div>
+        <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The reward.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="chug" aria-labelledby="chug-title">
+  <div class="wrap">
+    <div class="stage__grid">
+      <div class="stage__copy">
+        <h2 id="chug-title" class="stage__title"><img class="px s3" src="/img/trophy.png" width="16" height="16" alt="">Chug timer</h2>
+        <p class="lead">Tilt your head back and the clock starts; come back level and it stops. Anything under one second is a FALSE START.</p>
+        <p>The first time, you calibrate in two steps: look straight ahead, then tilt back. A tap always works as a manual start and stop. A chug by the owner of the glasses also counts as a beer for the night; a friend's chug does not.</p>
+      </div>
+      <div class="lens-pair">
+        <figure class="lens">
+          <!-- LENS MOCK lens-ready: armed and waiting for the tilt. Real shot: replace the .lens-sim line with
+               <img class="lens-shot" src="/img/lens/ready.png" width="576" height="288" alt="Lens: Chug, ME. READY. Tilt back to start"> -->
+          <div class="lens-screen" id="lens-ready">
+            <div class="lens-sim" role="img" aria-label="Lens: Chug, ME. READY. Tilt back to start"><p class="ls-dim">Chug · ME</p><p class="ls-xl">READY</p><p class="ls-dim ls-foot">Tilt back to start</p></div>
+          </div>
+          <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> Armed.</figcaption>
+        </figure>
+        <figure class="lens">
+          <!-- LENS MOCK lens-result: the result with a new high score. Real shot: replace the .lens-sim line with
+               <img class="lens-shot" src="/img/lens/result.png" width="576" height="288" alt="Lens: New high score, 4.21 seconds, number 1 tonight, ME"> -->
+          <div class="lens-screen" id="lens-result">
+            <div class="lens-sim" role="img" aria-label="Lens: New high score, 4.21 seconds, number 1 tonight, ME"><p class="ls-dim">New high score</p><p class="ls-xxl">4.21 s</p><p class="ls-foot">#1 tonight · ME</p></div>
+          </div>
+          <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The result.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <ol class="tilt" aria-label="How the chug timer works">
+      <li class="tilt__step">
+        <img class="px tilt__head" src="/img/head-level.png" width="24" height="24" alt="Head in profile, looking straight ahead, wearing the glasses">
+        <p class="tilt__label">Level</p>
+        <p class="tilt__state">READY</p>
+      </li>
+      <li class="tilt__step tilt__step--run">
+        <img class="px tilt__head" src="/img/head-tilt.png" width="24" height="24" alt="The same head tilted back, chin up">
+        <p class="tilt__label">Tilt back</p>
+        <p class="tilt__state">CLOCK RUNS</p>
+      </li>
+      <li class="tilt__step">
+        <img class="px tilt__head" src="/img/head-level.png" width="24" height="24" alt="The head level again">
+        <p class="tilt__label">Level again</p>
+        <p class="tilt__state">CLOCK STOPS</p>
+      </li>
+    </ol>
+
+    <div class="practice bu-pixel-box" id="practice" aria-labelledby="practice-title">
+      <div class="practice__head">
+        <h3 id="practice-title" class="practice__title">Practice chug</h3>
+        <p id="practice-help">No beer, no glasses. Hold the button to run the clock, let go to stop it. Same rule as the lens: under one second is a false start.</p>
+      </div>
+      <p class="practice__nojs">The practice chug needs JavaScript. Everything else on this page works without it.</p>
+      <div class="practice__toy" hidden>
+        <div class="practice__screen">
+          <span class="practice__mug px" aria-hidden="true" data-frame="0"></span>
+          <p class="practice__time" aria-hidden="true"><span data-time>0.00</span> S</p>
+        </div>
+        <p class="practice__msg" data-msg aria-live="polite">PLAYER 1, HOLD TO START</p>
+        <button class="arcade-btn" type="button" data-hold aria-describedby="practice-help">Hold to chug</button>
+        <p class="practice__best">BEST <span data-best>-.--</span> S</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="scores" aria-labelledby="scores-title">
+  <div class="wrap stage__grid stage__grid--flip">
+    <div class="stage__copy">
+      <h2 id="scores-title" class="stage__title"><img class="px s3" src="/img/crown.png" width="16" height="16" alt="">High scores</h2>
+      <p class="lead">Tonight's top 5 and the all-time top 5, by player name. Pass the glasses around and fight for the crown.</p>
+      <div class="boards">
+        <table class="board">
+          <caption>Tonight</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            <tr class="is-top"><td>1ST</td><td>ME</td><td>4.21</td></tr>
+            <tr><td>2ND</td><td>SAM</td><td>5.03</td></tr>
+            <tr><td>3RD</td><td>ALEX</td><td>6.48</td></tr>
+            <tr><td>4TH</td><td>KIM</td><td>7.90</td></tr>
+            <tr class="is-empty"><td>5TH</td><td>---</td><td>-.--</td></tr>
+          </tbody>
+        </table>
+        <table class="board">
+          <caption>All time</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            <tr class="is-top"><td>1ST</td><td>ME</td><td>4.21</td></tr>
+            <tr><td>2ND</td><td>ME</td><td>4.87</td></tr>
+            <tr><td>3RD</td><td>SAM</td><td>5.03</td></tr>
+            <tr><td>4TH</td><td>ALEX</td><td>6.48</td></tr>
+            <tr><td>5TH</td><td>SAM</td><td>6.95</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">An example night. ME, SAM, ALEX and KIM are made up; times in seconds.</p>
+    </div>
+    <figure class="lens">
+      <!-- LENS MOCK lens-scores: tonight's chug table. Real shot: replace the .lens-sim line with
+           <img class="lens-shot" src="/img/lens/scores.png" width="576" height="288" alt="Lens: Scores tonight. 1 ME 4.21 s, 2 SAM 5.03 s, 3 ALEX 6.48 s, 4 KIM 7.90 s"> -->
+      <div class="lens-screen" id="lens-scores">
+        <div class="lens-sim" role="img" aria-label="Lens: Scores tonight. 1 ME 4.21 s, 2 SAM 5.03 s, 3 ALEX 6.48 s, 4 KIM 7.90 s"><p class="ls-dim">Scores · tonight</p><div class="ls-table"><p><span>1</span><span>ME</span><span>4.21 s</span></p><p><span>2</span><span>SAM</span><span>5.03 s</span></p><p><span>3</span><span>ALEX</span><span>6.48 s</span></p><p><span>4</span><span>KIM</span><span>7.90 s</span></p></div></div>
+      </div>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The table, wherever the glasses are.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stage" id="rounds" aria-labelledby="rounds-title">
+  <div class="wrap stage__grid">
+    <div class="stage__copy">
+      <h2 id="rounds-title" class="stage__title"><img class="px s3" src="/img/coin.png" width="16" height="16" alt="">Next round</h2>
+      <p class="lead">Your players list is also the rounds list. The lens says NEXT ROUND: SAM, one tap when it is bought, no more arguing.</p>
+      <p>It needs two players or more. Add your friends on the phone page; the glasses keep count of how many rounds each of you bought.</p>
+    </div>
+    <figure class="lens">
+      <!-- LENS MOCK lens-rounds: whose round it is. Real shot: replace the .lens-sim line with
+           <img class="lens-shot" src="/img/lens/rounds.png" width="576" height="288" alt="Lens: Rounds. Next round: SAM. ME 1, SAM 0, ALEX 1, KIM 1. tap = round bought"> -->
+      <div class="lens-screen" id="lens-rounds">
+        <div class="lens-sim" role="img" aria-label="Lens: Rounds. Next round: SAM. ME 1, SAM 0, ALEX 1, KIM 1. tap = round bought"><p class="ls-dim">Rounds</p><p class="ls-l">Next round: SAM</p><p>ME 1 · SAM 0 · ALEX 1 · KIM 1</p><p class="ls-dim ls-foot">tap = round bought</p></div>
+      </div>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> SAM is up. SAM knows it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stage stage--doubt" id="promille" aria-labelledby="promille-title">
+  <div class="wrap stage__grid stage__grid--flip">
+    <div class="stage__copy">
+      <h2 id="promille-title" class="stage__title stage__title--hot">The least trustworthy number on this page</h2>
+      <p class="lead">A rough estimate once you set weight and sex on the phone. It is marked EST, never shows a green light and always says DON'T DRIVE.</p>
+      <div class="doubt">
+        <p class="doubt__num" aria-label="About 0.7 per mille, estimated"><span class="doubt__tilde" aria-hidden="true">~</span><span aria-hidden="true">0.7</span><span class="doubt__unit" aria-hidden="true">promille</span><span class="doubt__est" aria-hidden="true">EST</span></p>
+        <ul class="doubt__why">
+          <li>It assumes standard drinks: 330 ml of 5% beer, 150 ml of 12% wine.</li>
+          <li>It uses averages for a body, not your body.</li>
+          <li>It does not know what you ate, or what you poured yourself.</li>
+          <li>It is a textbook formula (Widmark), not a breathalyzer.</li>
+        </ul>
+        <p class="doubt__stamp">DON'T DRIVE</p>
+      </div>
+    </div>
+    <figure class="lens">
+      <!-- LENS MOCK lens-promille: the estimate page. Real shot: replace the .lens-sim line with
+           <img class="lens-shot" src="/img/lens/promille.png" width="576" height="288" alt="Lens: estimate about 0.7 per mille, rough guess, DON'T DRIVE"> -->
+      <div class="lens-screen" id="lens-promille">
+        <div class="lens-sim" role="img" aria-label="Lens: estimate about 0.7 per mille, rough guess, DON'T DRIVE"><p class="ls-dim">Promille · EST</p><p class="ls-xl">~0.7 ‰</p><p>Rough guess. Can be far off.</p><p class="ls-foot">DON'T DRIVE</p></div>
+      </div>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The example night: three beers and a wine, 80 kg, two hours.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stage" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title" class="stage__title">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need the glasses?</summary>
+        <p>For the real thing, yes: Bottoms Up runs on the Even G2 smart glasses as an Even Hub plug-in, with a phone page for players and settings. This page shows what the lens looks like if you just want a look.</p>
+      </details>
+      <details>
+        <summary>How does the chug timer know?</summary>
+        <p>The glasses report head motion. The first time, you calibrate in two steps: look straight ahead, then tilt back. After that the clock starts when your head tilts back and stops when it comes back level. A tap always works as a manual start and stop.</p>
+      </details>
+      <details>
+        <summary>Is the promille number accurate?</summary>
+        <p>No. It is a rough guess from a textbook formula (Widmark), standard drink sizes and averages, and real bodies differ a lot. Never use it to decide whether you can drive.</p>
+      </details>
+      <details>
+        <summary>Is this a real product?</summary>
+        <p>It is a real app that really works on the glasses, and it is a joke. It is not a medical device, not a breathalyzer and not advice.</p>
+      </details>
+      <details>
+        <summary>Who made this?</summary>
+        <p><a href="https://joshuasilvamaniche.nl" rel="noopener">Joshua Silva Maniche</a>, a creative developer from Rotterdam who builds for smart glasses. Bottoms Up is not affiliated with or endorsed by Even Realities.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="disclaimer" aria-labelledby="disclaimer-title">
+  <div class="wrap narrow">
+    <h2 id="disclaimer-title" class="stage__title">The small print, in big print</h2>
+    <div class="legal bu-pixel-box">
+      <p>Bottoms Up is a joke app made for fun. It is not a medical device, not a breathalyzer and not advice of any kind. The estimated promille is a rough guess based on averages and can be far off; never use it to decide whether you can drive or do anything else that needs a clear head. If you drink, do not drive. Know your limits, drink water, look after your friends, and only use this app if you are of legal drinking age where you are. You use Bottoms Up at your own risk: the makers accept no responsibility or liability for anything that happens while or after using it. Bottoms Up is an independent app and is not affiliated with or endorsed by Even Realities.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="gameover">GAME OVER</p>
+    <p class="gohome">Go home. Drink a water first.</p>
+    <img class="px footer__mark" src="/img/wordmark-line.png" width="93" height="16" alt="Bottoms Up">
+    <p>Made for fun by <a href="https://joshuasilvamaniche.nl" rel="noopener">Joshua Silva Maniche</a>. Bottoms Up is an independent app, not affiliated with or endorsed by Even Realities. Lens displays on this page are simulated. 18+.</p>
+    <p><a href="#main">Continue? Back to the top</a> · <a href="/privacy">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

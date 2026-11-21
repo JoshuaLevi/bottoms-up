@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottoms Up 16:9 cabinet frame</title>
+<style>
+  @font-face { font-family: "Press Start 2P"; src: url("assets/press-start-2p-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Pixelify Sans"; font-weight: 400; src: url("assets/pixelify-sans-latin-400-normal.woff2") format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0d0b1e; color: #f4f1de; font-family: "Press Start 2P", monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+  .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 6px); }
+  /* The film is overlaid at 74,40 (900 x 1000); this is its bezel */
+  .screen { position: absolute; left: 62px; top: 28px; width: 924px; height: 1024px; background: #000; border: 12px solid #ffb000; box-shadow: 12px 12px 0 #ff3d8b; }
+  .panel { position: absolute; left: 1060px; top: 0; width: 800px; height: 1080px; }
+  .word { position: absolute; left: 58px; top: 44px; width: 684px; height: 480px; image-rendering: pixelated; }
+  h2 { position: absolute; left: 0; width: 800px; top: 560px; text-align: center; font-size: 34px; font-weight: 400; color: #ff3d8b; text-shadow: 4px 4px 0 #000; }
+  table { position: absolute; left: 120px; top: 628px; width: 560px; border-collapse: collapse; font-size: 28px; }
+  td { padding: 11px 0; text-shadow: 3px 3px 0 #000; }
+  td:nth-child(1) { width: 80px; } td:nth-child(3) { text-align: right; }
+  tr.you td { color: #ffb000; }
+  .coin { position: absolute; left: 0; width: 800px; top: 886px; text-align: center; font-size: 36px; color: #29d3ff; text-shadow: 4px 4px 0 #000; }
+  .legal { position: absolute; left: 0; width: 800px; top: 968px; text-align: center; font-family: "Pixelify Sans", monospace; font-size: 24px; line-height: 1.35; color: #f4f1de; opacity: 0.85; }
+  body.nocoin .coin { visibility: hidden; }
+</style>
+</head>
+<body>
+  <div class="screen"></div>
+  <div class="panel">
+    <img class="word" src="assets/wordmark.png" alt="Bottoms Up">
+    <h2>HIGH SCORES</h2>
+    <table>
+      <tr class="you"><td>1</td><td>YOU</td><td>?.?? S</td></tr>
+      <tr><td>2</td><td>SAM</td><td>5.03 S</td></tr>
+      <tr><td>3</td><td>ALEX</td><td>6.48 S</td></tr>
+      <tr><td>4</td><td>KIM</td><td>7.90 S</td></tr>
+    </table>
+    <p class="coin">INSERT COIN</p>
+    <p class="legal">For fun. Drink responsibly. 18+.<br>Not affiliated with Even Realities.</p>
+  </div>
+  <div class="scan"></div>
+  <script>if (location.search.indexOf("nocoin") !== -1) document.body.classList.add("nocoin");</script>
+</body>
+</html>

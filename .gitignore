@@ -1,0 +1,18 @@
+# dependencies and tool caches
+node_modules/
+.hyperframes/
+__pycache__/
+*.pyc
+
+# render output and intermediates (finished cuts are committed next to the projects)
+renders/
+next/promo/wide/assets/film.mp4
+next/promo/audio/mix-*-premaster.wav
+next/promo/audio/mix-*-master.wav
+bottoms-up/promo/film/assets/lens/
+
+# local machine and deploy state
+.DS_Store
+.vercel/
+.env
+.env.*

@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      font-family: "Inter", sans-serif;
+    }
+    #h-lens {
+      position: absolute;
+      left: 182px;
+      top: 70px;
+      width: 1555px;
+      height: 778px;
+    }
+    .h-cap {
+      position: absolute;
+      left: 198px;
+      top: 896px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .h-cap i {
+      display: block;
+      width: 6px;
+      height: 48px;
+      background: var(--lens);
+    }
+    .h-cap p {
+      color: var(--paper);
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .h-cap .w {
+      display: inline-block;
+    }
+    #h-flood .fill {
+      position: absolute;
+      left: 198px;
+      top: 453px;
+      width: 918px;
+      height: 54px;
+      background: var(--lens);
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <video
+      id="h-lens"
+      class="clip"
+      src="assets/lens/c01-hook.mp4"
+      data-start="0"
+      data-duration="5.8"
+      data-track-index="0"
+      muted
+      playsinline
+    ></video>
+    <div id="h-cap1" class="clip h-cap" data-start="0" data-duration="3.07" data-track-index="1">
+      <i></i>
+      <p><span class="w">Bench</span> <span class="w">press,</span> <span class="w">set</span> <span class="w">1.</span> <span class="w">Phone</span> <span class="w">in</span> <span class="w">the</span> <span class="w">locker.</span></p>
+    </div>
+    <div id="h-cap2" class="clip h-cap" data-start="3.07" data-duration="2.2" data-track-index="1">
+      <i></i>
+      <p><span class="w">One</span> <span class="w">tap:</span> <span class="w">done</span> <span class="w">as</span> <span class="w">planned</span></p>
+    </div>
+    <div id="h-flood" class="clip" data-start="5.2" data-duration="0.6" data-track-index="2" data-layout-ignore>
+      <div class="fill"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const wordsIn = (sel, at) =>
+      tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, at);
+    const lineOut = (sel, at) => tl.to(sel + " p", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, at);
+    wordsIn("#h-cap1", 0.12);
+    lineOut("#h-cap1", 2.9);
+    wordsIn("#h-cap2", 3.1);
+    lineOut("#h-cap2", 5.05);
+    // The rest bar on the lens floods the frame and becomes the green world.
+    tl.fromTo(
+      "#h-flood .fill",
+      { x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: "0 0", backgroundColor: "#00ff00" },
+      { x: -198, y: -453, scaleX: 2.095, scaleY: 20.1, backgroundColor: "#25e862", duration: 0.55, ease: "power2.inOut" },
+      5.2,
+    );
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

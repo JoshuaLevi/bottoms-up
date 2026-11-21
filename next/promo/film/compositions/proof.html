@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      font-family: "Inter", sans-serif;
+    }
+    .p-lens {
+      position: absolute;
+      left: 182px;
+      top: 70px;
+      width: 1555px;
+      height: 778px;
+    }
+    .p-cap {
+      position: absolute;
+      left: 198px;
+      top: 896px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .p-cap i {
+      display: block;
+      width: 6px;
+      height: 48px;
+      background: var(--lens);
+    }
+    .p-cap p {
+      color: var(--paper);
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .p-cap .w {
+      display: inline-block;
+    }
+    .p-cap .tag {
+      color: #9aa39a;
+      font-size: 30px;
+      font-weight: 500;
+      margin-left: 18px;
+    }
+    #p-demo {
+      position: absolute;
+      right: 183px;
+      top: 902px;
+      color: #9aa39a;
+      font-size: 30px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    #p-in .fill {
+      position: absolute;
+      inset: 0;
+      background: #000;
+    }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <video id="p-v1" class="clip p-lens" src="assets/lens/c02-fix.mp4" data-start="0" data-duration="2.7" data-track-index="0" muted playsinline></video>
+    <video id="p-v2" class="clip p-lens" src="assets/lens/c03-countdown.mp4" data-start="2.7" data-duration="2.367" data-track-index="0" muted playsinline></video>
+    <video id="p-v3" class="clip p-lens" src="assets/lens/c04-nextset.mp4" data-start="5.067" data-duration="2.5" data-track-index="0" muted playsinline></video>
+    <video id="p-v4" class="clip p-lens" src="assets/lens/c05-menu.mp4" data-start="7.567" data-duration="3.2" data-track-index="0" muted playsinline></video>
+    <video id="p-v5" class="clip p-lens" src="assets/lens/c06-body.mp4" data-start="10.767" data-duration="3.733" data-track-index="0" muted playsinline></video>
+
+    <div id="p-c1" class="clip p-cap" data-start="0" data-duration="2.7" data-track-index="1">
+      <i></i><p><span class="w">Fewer</span> <span class="w">reps?</span> <span class="w">Swipe</span> <span class="w">during</span> <span class="w">the</span> <span class="w">rest</span></p>
+    </div>
+    <div id="p-c2" class="clip p-cap" data-start="2.7" data-duration="2.367" data-track-index="1">
+      <i></i><p><span class="w">The</span> <span class="w">rest</span> <span class="w">counts</span> <span class="w">down</span> <span class="w">by</span> <span class="w">itself</span><span class="w tag">4x speed</span></p>
+    </div>
+    <div id="p-c3" class="clip p-cap" data-start="5.067" data-duration="2.5" data-track-index="1">
+      <i></i><p><span class="w">At</span> <span class="w">0:00,</span> <span class="w">set</span> <span class="w">2</span> <span class="w">is</span> <span class="w">there</span></p>
+    </div>
+    <div id="p-c4" class="clip p-cap" data-start="7.567" data-duration="3.2" data-track-index="1">
+      <i></i><p><span class="w">Tap,</span> <span class="w">then</span> <span class="w">hold:</span> <span class="w">the</span> <span class="w">menu</span></p>
+    </div>
+    <div id="p-c5" class="clip p-cap" data-start="10.767" data-duration="3.733" data-track-index="1">
+      <i></i><p><span class="w">Body</span> <span class="w">stats:</span> <span class="w">swipe</span> <span class="w">for</span> <span class="w">the</span> <span class="w">next</span> <span class="w">metric</span></p>
+    </div>
+    <div id="p-demo" class="clip" data-start="10.767" data-duration="3.733" data-track-index="2">demo data</div>
+    <div id="p-in" class="clip" data-start="0" data-duration="0.3" data-track-index="3" data-layout-ignore><div class="fill"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const wordsIn = (sel, at) =>
+      tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, at);
+    const lineOut = (sel, at) => tl.to(sel + " p", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, at);
+    tl.fromTo("#p-in .fill", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, 0);
+    wordsIn("#p-c1", 0.15);
+    lineOut("#p-c1", 2.53);
+    wordsIn("#p-c2", 2.75);
+    lineOut("#p-c2", 4.9);
+    wordsIn("#p-c3", 5.15);
+    lineOut("#p-c3", 7.4);
+    wordsIn("#p-c4", 7.62);
+    lineOut("#p-c4", 10.6);
+    wordsIn("#p-c5", 10.82);
+    tl.fromTo("#p-demo", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 11.2);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

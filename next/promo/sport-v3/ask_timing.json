@@ -1,0 +1,47 @@
+{
+ "source": "capture/out-v3-golf (?golf=demo&ask=demo&sleep=off, real speed, one session with the walk); segments 12.0-12.8 corner, 13.85-14.85 menu, 15.95-19.30 Listening and answer, 25.3-26.45 answer to corner",
+ "caps": [
+  [
+   0.0,
+   1.8,
+   [
+    "Ask from",
+    "the menu."
+   ],
+   "words"
+  ],
+  [
+   1.8,
+   1.8,
+   [
+    "“How far",
+    "to the hole?”"
+   ],
+   "words"
+  ],
+  [
+   3.6,
+   2.7,
+   [
+    "Distance",
+    "and a club."
+   ],
+   "words"
+  ]
+ ],
+ "zoom": [
+  3.25,
+  4.95,
+  45,
+  665,
+  1.35
+ ],
+ "audio": {
+  "press": 0.8,
+  "select": 1.8,
+  "listen": 2.35,
+  "voice": 2.25,
+  "answer": 3.36,
+  "fold": 5.38
+ }
+}

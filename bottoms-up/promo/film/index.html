@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0d0b1e; }
+      #root { width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.0" data-width="1080" data-height="1920">
+      <div id="b1-hook" data-composition-id="b1-hook" data-composition-src="compositions/b1-hook.html" data-start="0.0" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b2-drink" data-composition-id="b2-drink" data-composition-src="compositions/b2-drink.html" data-start="2.5" data-duration="3.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b3-water" data-composition-id="b3-water" data-composition-src="compositions/b3-water.html" data-start="5.5" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b4-chug" data-composition-id="b4-chug" data-composition-src="compositions/b4-chug.html" data-start="9.5" data-duration="6.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b5-score" data-composition-id="b5-score" data-composition-src="compositions/b5-score.html" data-start="15.5" data-duration="2.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b6-scores" data-composition-id="b6-scores" data-composition-src="compositions/b6-scores.html" data-start="17.5" data-duration="3.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b7-rounds" data-composition-id="b7-rounds" data-composition-src="compositions/b7-rounds.html" data-start="20.5" data-duration="3.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b8-gameover" data-composition-id="b8-gameover" data-composition-src="compositions/b8-gameover.html" data-start="23.5" data-duration="2.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b9-end" data-composition-id="b9-end" data-composition-src="compositions/b9-end.html" data-start="25.5" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="a-music" src="assets/audio/music-bed.wav" data-start="0.0" data-track-index="10" data-volume="1"></audio>
+      <audio id="a-coin" src="assets/audio/sfx-coin.wav" data-start="0.93" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-plus1" src="assets/audio/sfx-plus1.wav" data-start="3.63" data-track-index="12" data-volume="1"></audio>
+      <audio id="a-1up" src="assets/audio/sfx-1up.wav" data-start="7.03" data-track-index="13" data-volume="1"></audio>
+      <audio id="a-chug" src="assets/audio/sfx-chug-tick.wav" data-start="10.8" data-track-index="14" data-volume="1"></audio>
+      <audio id="a-score" src="assets/audio/sfx-highscore.wav" data-start="15.53" data-track-index="15" data-volume="1"></audio>
+      <audio id="a-round" src="assets/audio/sfx-round.wav" data-start="21.83" data-track-index="16" data-volume="1"></audio>
+      <audio id="a-over" src="assets/audio/sfx-gameover.wav" data-start="23.53" data-track-index="17" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
