@@ -29,6 +29,7 @@
             if (inView) tryPlay()
             else if (!video.paused) {
               video.pause()
+              video.muted = true
               userPaused = false
             }
           }
@@ -76,6 +77,7 @@
   const KEY = 'bottomsup.practice.best'
   const FALSE_START_MS = 1000
   const DRAIN_MS = 1000 // one mug frame per second: empty after four
+  const TIMEOUT_MS = 120_000
 
   const readBest = () => {
     try {
@@ -111,6 +113,14 @@
   const tick = () => {
     if (startAt === null) return
     const ms = performance.now() - startAt
+    if (ms > TIMEOUT_MS) {
+      startAt = null
+      btn.removeAttribute('data-pressed')
+      timeEl.textContent = '-.--'
+      mug.dataset.frame = '0'
+      say('TIME OUT. OVER 2 MINUTES DOES NOT COUNT.', 'false')
+      return
+    }
     timeEl.textContent = fmt(ms)
     mug.dataset.frame = frame(ms)
     raf = requestAnimationFrame(tick)

@@ -83,4 +83,4 @@ Made by [Joshua Silva Maniche](https://joshuasilvamaniche.nl), with:
 
 Details and exceptions are in [LICENSE-media.md](LICENSE-media.md).
 
-This is independent work. It is not affiliated with or endorsed by Even Realities. Lens displays in the Bottoms Up film and on its website are simulated; lens footage in the Next films was recorded from the Even Hub simulator.
+This is independent work. It is not affiliated with or endorsed by Even Realities. Lens displays in the Bottoms Up film are simulated; the lens screens on its website and the lens footage in the Next films come from the Even Hub simulator.

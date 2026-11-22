@@ -139,10 +139,9 @@ a { color: var(--bu-water); text-underline-offset: 4px; }
 }
 @media (min-width: 1280px) { .hero__grid { grid-template-columns: minmax(0, 1fr) 420px; } }
 
-/* --- Lens mocks -----------------------------------------------------------
- * The bezel is site art; the screen inside imitates the G2 display: pure black,
- * lens green, a plain clean sans and thin rounded borders, no pixel font. The
- * screen is laid out in container units, so it scales like a 576 x 288 canvas.
+/* --- Lens screens -----------------------------------------------------------
+ * The bezel is site art; the screen inside is a real 576 x 288 simulator screenshot.
+ * Brightness is in its alpha channel, so the screen must stay pure black behind it.
  */
 
 .lens {
@@ -151,37 +150,9 @@ a { color: var(--bu-water); text-underline-offset: 4px; }
 }
 .lens-screen {
   position: relative; aspect-ratio: 2 / 1; width: 100%; overflow: hidden;
-  background: #000000; container-type: inline-size;
+  background: #000000;
 }
 .lens-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.lens-sim {
-  position: absolute; inset: 0; display: flex; flex-direction: column;
-  padding: 4cqw 5cqw; color: var(--bu-lens);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 4.8cqw; line-height: 1.25; font-weight: 400; white-space: nowrap;
-}
-.ls-dim { opacity: 0.72; }
-.ls-l { font-size: 6.4cqw; letter-spacing: -0.01em; }
-.ls-xl { font-size: 8.8cqw; line-height: 1.15; margin-bottom: 2cqw; letter-spacing: -0.015em; }
-.ls-xxl { font-size: 12cqw; line-height: 1.1; margin-block: 1cqw; letter-spacing: -0.02em; }
-.ls-foot { margin-top: auto; }
-.ls-gap { margin-top: auto; }
-
-.lens-sim--home { flex-direction: row; gap: 4cqw; padding: 3cqw 4cqw; }
-.ls-list {
-  flex: none; width: 34cqw; margin: 0; padding: 1cqw 0; list-style: none;
-  border: max(1px, 0.3cqw) solid currentColor; border-radius: 1.8cqw;
-  font-size: 4.1cqw; line-height: 1.15;
-}
-.ls-list li { padding: 0.45cqw 2.4cqw; }
-.ls-list li.is-sel {
-  margin-inline: 0.8cqw; padding: 0.15cqw 1.6cqw;
-  border: max(1px, 0.3cqw) solid currentColor; border-radius: 1.1cqw;
-}
-.ls-side { display: flex; flex-direction: column; flex: 1; min-width: 0; padding-top: 1cqw; }
-.ls-table p { display: flex; font-size: 5.4cqw; line-height: 1.3; }
-.ls-table span:nth-child(1) { width: 6cqw; }
-.ls-table span:nth-child(2) { width: 22cqw; }
 
 .lens__cap { margin-top: 12px; font-size: 16px; line-height: 1.45; }
 .lens__tag {
@@ -281,7 +252,7 @@ a { color: var(--bu-water); text-underline-offset: 4px; }
   padding: 16px; background: #000000; border: var(--bu-border);
 }
 .practice__mug {
-  display: block; width: 96px; height: 96px;
+  display: block; flex: none; width: 96px; height: 96px;
   background: url('/img/mug-drain-strip.png') 0 0 / 480px 96px no-repeat;
 }
 .practice__mug[data-frame="1"] { background-position: -96px 0; }
@@ -293,7 +264,7 @@ a { color: var(--bu-water); text-underline-offset: 4px; }
   font-variant-numeric: tabular-nums; min-width: 6ch;
 }
 .practice__msg {
-  min-height: 3em; max-width: 100%; text-align: center; font-family: var(--bu-font-display); font-size: 16px; line-height: 1.5;
+  min-height: 4.5em; max-width: 100%; text-align: center; font-family: var(--bu-font-display); font-size: 16px; line-height: 1.5;
   color: var(--bu-ink); text-transform: uppercase;
 }
 .practice__msg.is-high { color: var(--bu-hot); }

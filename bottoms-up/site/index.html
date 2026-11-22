@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bottoms Up · Every round counts. Water is the 1UP.</title>
-<meta name="description" content="A joke app for a night out on Even G2 smart glasses: it counts your drinks, makes you drink water in between, times your chug with a head tilt and knows whose round it is. Private beta on Even Hub.">
+<meta name="description" content="A joke app for a night out on Even G2 smart glasses: it counts your drinks, makes you drink water in between, times your chug with a head tilt and knows whose round it is. Coming to Even Hub.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d0b1e">
 <meta property="og:title" content="Bottoms Up · Every round counts. Water is the 1UP.">
 <meta property="og:description" content="An 8-bit arcade cabinet for your night out, on Even G2 smart glasses. Counts drinks, makes you drink water, times your chug.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/og.png">
+<meta property="og:url" content="https://bottoms-up-g2.vercel.app/">
+<meta property="og:image" content="https://bottoms-up-g2.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +26,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hud" aria-label="Score bar">
+<header class="hud" aria-hidden="true">
   <div class="wrap hud__row">
     <p class="hud__cell"><span class="hud__label">1UP</span> <span class="hud__value">H2O 03</span></p>
     <p class="hud__cell hud__cell--mid"><span class="hud__label">HIGH SCORE</span> <span class="hud__value">4.21 S</span></p>
@@ -44,19 +45,18 @@
       <p class="tagline">Every round counts. Water is the 1UP.</p>
       <p class="hero__actions"><a class="bu-pixel-button" href="#practice">Practice a chug</a></p>
       <div class="status bu-pixel-box">
-        <p class="status__line"><span class="status__dot" aria-hidden="true"></span>Private beta on Even Hub</p>
-        <p class="status__note">No store link yet. Until then: watch the trailer, or practice your chug below.</p>
+        <p class="status__line"><span class="status__dot" aria-hidden="true"></span>Coming to Even Hub</p>
+        <p class="status__note">The store link goes here once Even Realities has reviewed it. Until then: watch the trailer, or practice your chug below.</p>
         <p class="status__coin bu-blink" aria-hidden="true">INSERT COIN</p>
       </div>
       <p class="pitch">Bottoms Up turns your Even G2 glasses into a pocket arcade for a night out: it counts your drinks, makes you drink water in between, times your chug with a tilt of your head and keeps track of whose round it is.</p>
 
       <figure class="lens lens--hero">
-        <!-- LENS MOCK lens-home: the main page. To use a real 576 x 288 screenshot, replace the one .lens-sim line below with:
-             <img class="lens-shot" src="/img/lens/home.png" width="576" height="288" alt="Lens: the main page with the drink list, Tonight: drinks 2, water 2, next round SAM"> -->
+        <!-- Lens screenshots on this page come from the Even Hub simulator (npm run shots, 576 x 288, brightness in alpha: keep them on black). -->
         <div class="lens-screen" id="lens-home">
-          <div class="lens-sim lens-sim--home" role="img" aria-label="Lens: the main page with the drink list, Tonight: drinks 2, water 2, next round SAM"><ul class="ls-list"><li class="is-sel">Beer</li><li>Wine</li><li>Shot</li><li>Cocktail</li><li>Water</li><li>Chug a beer</li><li>Rounds</li></ul><div class="ls-side"><p class="ls-dim">Tonight</p><p>Drinks 2</p><p>Water 2</p><p class="ls-gap">Next round: SAM</p><p class="ls-dim ls-foot">tap = log</p></div></div>
+          <img class="lens-shot" src="/img/lens/home.png" width="576" height="288" alt="Lens: the main page. The drink list (Beer, Wine, Shot, Cocktail, Water, Chug a beer, Rounds) next to Tonight: 4 drinks, 3 beer 1 wine, water 2, owed 2, last drink 14 min ago, estimate about 0.7 promille, DON'T DRIVE, next round: ALEX">
         </div>
-        <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The main page. Scroll, tap, done. <small class="fineprint">Lens display simulated.</small></figcaption>
+        <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The main page. Scroll, tap, done.</figcaption>
       </figure>
     </div>
 
@@ -89,10 +89,8 @@
       <p>Leave it alone for a few seconds and the lens goes quiet: one small number in the top corner, plus H2O when you owe a water.</p>
     </div>
     <figure class="lens">
-      <!-- LENS MOCK lens-logged: right after logging a beer. Real shot: replace the .lens-sim line with
-           <img class="lens-shot" src="/img/lens/logged.png" width="576" height="288" alt="Lens: +1 Beer, 3 tonight, water owed 1"> -->
       <div class="lens-screen" id="lens-logged">
-        <div class="lens-sim" role="img" aria-label="Lens: +1 Beer, 3 tonight, water owed 1"><p class="ls-xl">+1 Beer</p><p>3 tonight</p><p class="ls-dim ls-foot">Water owed 1</p></div>
+        <img class="lens-shot" src="/img/lens/logged.png" width="576" height="288" alt="Lens: +1 BEER, 5 tonight. You owe the bar some water. Next: water break" loading="lazy">
       </div>
       <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> One tap, one beer. The water is already on the tab.</figcaption>
     </figure>
@@ -112,18 +110,14 @@
     </div>
     <div class="lens-pair">
       <figure class="lens">
-        <!-- LENS MOCK lens-water: the water prompt after a drink. Real shot: replace the .lens-sim line with
-             <img class="lens-shot" src="/img/lens/water.png" width="576" height="288" alt="Lens: Water break. One glass before the next. tap = done, double tap = later"> -->
         <div class="lens-screen" id="lens-water">
-          <div class="lens-sim" role="img" aria-label="Lens: Water break. One glass before the next. tap = done, double tap = later"><p class="ls-xl">Water break</p><p>One glass before the next.</p><p class="ls-dim ls-foot">tap = done · double tap = later</p></div>
+          <img class="lens-shot" src="/img/lens/water.png" width="576" height="288" alt="Lens: WATER BREAK = 1UP. Drink a glass of water. Water owed: 2. Tap = done, double tap = later" loading="lazy">
         </div>
         <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The ask.</figcaption>
       </figure>
       <figure class="lens">
-        <!-- LENS MOCK lens-1up: after logging the water. Real shot: replace the .lens-sim line with
-             <img class="lens-shot" src="/img/lens/1up.png" width="576" height="288" alt="Lens: 1UP. Water 3, owed 0. Drinks 3 tonight"> -->
         <div class="lens-screen" id="lens-1up">
-          <div class="lens-sim" role="img" aria-label="Lens: 1UP. Water 3, owed 0. Drinks 3 tonight"><p class="ls-xl">1UP</p><p>Water 3 · owed 0</p><p class="ls-dim ls-foot">Drinks 3 tonight</p></div>
+          <img class="lens-shot" src="/img/lens/1up.png" width="576" height="288" alt="Lens: +1 WATER, 1UP! Still owed: 2. Tap = OK" loading="lazy">
         </div>
         <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The reward.</figcaption>
       </figure>
@@ -141,18 +135,14 @@
       </div>
       <div class="lens-pair">
         <figure class="lens">
-          <!-- LENS MOCK lens-ready: armed and waiting for the tilt. Real shot: replace the .lens-sim line with
-               <img class="lens-shot" src="/img/lens/ready.png" width="576" height="288" alt="Lens: Chug, ME. READY. Tilt back to start"> -->
           <div class="lens-screen" id="lens-ready">
-            <div class="lens-sim" role="img" aria-label="Lens: Chug, ME. READY. Tilt back to start"><p class="ls-dim">Chug · ME</p><p class="ls-xl">READY</p><p class="ls-dim ls-foot">Tilt back to start</p></div>
+            <img class="lens-shot" src="/img/lens/ready.png" width="576" height="288" alt="Lens: Player: ME. READY. Tilt back to start the clock. Tap = start by hand, double tap = cancel" loading="lazy">
           </div>
           <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> Armed.</figcaption>
         </figure>
         <figure class="lens">
-          <!-- LENS MOCK lens-result: the result with a new high score. Real shot: replace the .lens-sim line with
-               <img class="lens-shot" src="/img/lens/result.png" width="576" height="288" alt="Lens: New high score, 4.21 seconds, number 1 tonight, ME"> -->
           <div class="lens-screen" id="lens-result">
-            <div class="lens-sim" role="img" aria-label="Lens: New high score, 4.21 seconds, number 1 tonight, ME"><p class="ls-dim">New high score</p><p class="ls-xxl">4.21 s</p><p class="ls-foot">#1 tonight · ME</p></div>
+            <img class="lens-shot" src="/img/lens/result.png" width="576" height="288" alt="Lens: NEW HIGH SCORE! 4.21 in big pixel digits. ME, rank 1 tonight, +1 beer" loading="lazy">
           </div>
           <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The result.</figcaption>
         </figure>
@@ -206,10 +196,10 @@
           <caption>Tonight</caption>
           <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Time</th></tr></thead>
           <tbody>
-            <tr class="is-top"><td>1ST</td><td>ME</td><td>4.21</td></tr>
-            <tr><td>2ND</td><td>SAM</td><td>5.03</td></tr>
-            <tr><td>3RD</td><td>ALEX</td><td>6.48</td></tr>
-            <tr><td>4TH</td><td>KIM</td><td>7.90</td></tr>
+            <tr class="is-top"><td>1ST</td><td>SAM</td><td>5.84</td></tr>
+            <tr><td>2ND</td><td>KIM</td><td>6.30</td></tr>
+            <tr><td>3RD</td><td>ALEX</td><td>7.12</td></tr>
+            <tr class="is-empty"><td>4TH</td><td>---</td><td>-.--</td></tr>
             <tr class="is-empty"><td>5TH</td><td>---</td><td>-.--</td></tr>
           </tbody>
         </table>
@@ -217,21 +207,19 @@
           <caption>All time</caption>
           <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Time</th></tr></thead>
           <tbody>
-            <tr class="is-top"><td>1ST</td><td>ME</td><td>4.21</td></tr>
-            <tr><td>2ND</td><td>ME</td><td>4.87</td></tr>
-            <tr><td>3RD</td><td>SAM</td><td>5.03</td></tr>
-            <tr><td>4TH</td><td>ALEX</td><td>6.48</td></tr>
-            <tr><td>5TH</td><td>SAM</td><td>6.95</td></tr>
+            <tr class="is-top"><td>1ST</td><td>ME</td><td>4.87</td></tr>
+            <tr><td>2ND</td><td>SAM</td><td>5.84</td></tr>
+            <tr><td>3RD</td><td>KIM</td><td>6.30</td></tr>
+            <tr><td>4TH</td><td>SAM</td><td>6.95</td></tr>
+            <tr><td>5TH</td><td>ALEX</td><td>7.12</td></tr>
           </tbody>
         </table>
       </div>
       <p class="fineprint">An example night. ME, SAM, ALEX and KIM are made up; times in seconds.</p>
     </div>
     <figure class="lens">
-      <!-- LENS MOCK lens-scores: tonight's chug table. Real shot: replace the .lens-sim line with
-           <img class="lens-shot" src="/img/lens/scores.png" width="576" height="288" alt="Lens: Scores tonight. 1 ME 4.21 s, 2 SAM 5.03 s, 3 ALEX 6.48 s, 4 KIM 7.90 s"> -->
       <div class="lens-screen" id="lens-scores">
-        <div class="lens-sim" role="img" aria-label="Lens: Scores tonight. 1 ME 4.21 s, 2 SAM 5.03 s, 3 ALEX 6.48 s, 4 KIM 7.90 s"><p class="ls-dim">Scores · tonight</p><div class="ls-table"><p><span>1</span><span>ME</span><span>4.21 s</span></p><p><span>2</span><span>SAM</span><span>5.03 s</span></p><p><span>3</span><span>ALEX</span><span>6.48 s</span></p><p><span>4</span><span>KIM</span><span>7.90 s</span></p></div></div>
+        <img class="lens-shot" src="/img/lens/scores.png" width="576" height="288" alt="Lens: HIGH SCORES. Tonight: 1 SAM 5.84, 2 KIM 6.30, 3 ALEX 7.12. All-time: 1 ME 4.87, 2 SAM 5.84, 3 KIM 6.30, 4 SAM 6.95, 5 ALEX 7.12" loading="lazy">
       </div>
       <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The table, wherever the glasses are.</figcaption>
     </figure>
@@ -242,16 +230,14 @@
   <div class="wrap stage__grid">
     <div class="stage__copy">
       <h2 id="rounds-title" class="stage__title"><img class="px s3" src="/img/coin.png" width="16" height="16" alt="">Next round</h2>
-      <p class="lead">Your players list is also the rounds list. The lens says NEXT ROUND: SAM, one tap when it is bought, no more arguing.</p>
+      <p class="lead">Your players list is also the rounds list. The lens says NEXT ROUND: ALEX, one tap when it is bought, no more arguing.</p>
       <p>It needs two players or more. Add your friends on the phone page; the glasses keep count of how many rounds each of you bought.</p>
     </div>
     <figure class="lens">
-      <!-- LENS MOCK lens-rounds: whose round it is. Real shot: replace the .lens-sim line with
-           <img class="lens-shot" src="/img/lens/rounds.png" width="576" height="288" alt="Lens: Rounds. Next round: SAM. ME 1, SAM 0, ALEX 1, KIM 1. tap = round bought"> -->
       <div class="lens-screen" id="lens-rounds">
-        <div class="lens-sim" role="img" aria-label="Lens: Rounds. Next round: SAM. ME 1, SAM 0, ALEX 1, KIM 1. tap = round bought"><p class="ls-dim">Rounds</p><p class="ls-l">Next round: SAM</p><p>ME 1 · SAM 0 · ALEX 1 · KIM 1</p><p class="ls-dim ls-foot">tap = round bought</p></div>
+        <img class="lens-shot" src="/img/lens/rounds.png" width="576" height="288" alt="Lens: NEXT ROUND: ALEX. Tap = round bought. ME 0, SAM 1, ALEX 1, KIM 0. Double tap = back" loading="lazy">
       </div>
-      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> SAM is up. SAM knows it.</figcaption>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> ALEX is up. ALEX knows it.</figcaption>
     </figure>
   </div>
 </section>
@@ -262,9 +248,9 @@
       <h2 id="promille-title" class="stage__title stage__title--hot">The least trustworthy number on this page</h2>
       <p class="lead">A rough estimate once you set weight and sex on the phone. It is marked EST, never shows a green light and always says DON'T DRIVE.</p>
       <div class="doubt">
-        <p class="doubt__num" aria-label="About 0.7 per mille, estimated"><span class="doubt__tilde" aria-hidden="true">~</span><span aria-hidden="true">0.7</span><span class="doubt__unit" aria-hidden="true">promille</span><span class="doubt__est" aria-hidden="true">EST</span></p>
+        <p class="doubt__num"><span class="doubt__tilde" aria-hidden="true">~</span><span>0.7</span><span class="doubt__unit" aria-hidden="true">promille</span><span class="doubt__est" aria-hidden="true">EST</span></p>
         <ul class="doubt__why">
-          <li>It assumes standard drinks: 330 ml of 5% beer, 150 ml of 12% wine.</li>
+          <li>It assumes standard drinks: 330 ml of 5% beer, 150 ml of 12% wine, 40 ml of 40% spirits, and 18 g of alcohol for a cocktail.</li>
           <li>It uses averages for a body, not your body.</li>
           <li>It does not know what you ate, or what you poured yourself.</li>
           <li>It is a textbook formula (Widmark), not a breathalyzer.</li>
@@ -273,12 +259,10 @@
       </div>
     </div>
     <figure class="lens">
-      <!-- LENS MOCK lens-promille: the estimate page. Real shot: replace the .lens-sim line with
-           <img class="lens-shot" src="/img/lens/promille.png" width="576" height="288" alt="Lens: estimate about 0.7 per mille, rough guess, DON'T DRIVE"> -->
       <div class="lens-screen" id="lens-promille">
-        <div class="lens-sim" role="img" aria-label="Lens: estimate about 0.7 per mille, rough guess, DON'T DRIVE"><p class="ls-dim">Promille · EST</p><p class="ls-xl">~0.7 ‰</p><p>Rough guess. Can be far off.</p><p class="ls-foot">DON'T DRIVE</p></div>
+        <img class="lens-shot" src="/img/lens/home.png" width="576" height="288" alt="Lens: the main page with EST ~0.7 PROMILLE and DON'T DRIVE right under tonight's drinks" loading="lazy">
       </div>
-      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> The example night: three beers and a wine, 80 kg, two hours.</figcaption>
+      <figcaption class="lens__cap"><span class="lens__tag">ON THE LENS</span> On the main page, with DON'T DRIVE right under it. The example night: three beers and a wine, 80 kg, two hours.</figcaption>
     </figure>
   </div>
 </section>
@@ -327,7 +311,7 @@
     <p class="gameover">GAME OVER</p>
     <p class="gohome">Go home. Drink a water first.</p>
     <img class="px footer__mark" src="/img/wordmark-line.png" width="93" height="16" alt="Bottoms Up">
-    <p>Made for fun by <a href="https://joshuasilvamaniche.nl" rel="noopener">Joshua Silva Maniche</a>. Bottoms Up is an independent app, not affiliated with or endorsed by Even Realities. Lens displays on this page are simulated. 18+.</p>
+    <p>Made for fun by <a href="https://joshuasilvamaniche.nl" rel="noopener">Joshua Silva Maniche</a>. Bottoms Up is an independent app, not affiliated with or endorsed by Even Realities. Lens screenshots come from the Even Hub simulator. 18+.</p>
     <p><a href="#main">Continue? Back to the top</a> · <a href="/privacy">Privacy</a></p>
   </div>
 </footer>
