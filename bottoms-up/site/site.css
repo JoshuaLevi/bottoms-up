@@ -116,6 +116,9 @@ a { color: var(--bu-water); text-underline-offset: 4px; }
 }
 
 .bu-pixel-button { display: inline-block; text-decoration: none; }
+/* Second action next to the beer-coloured main one. */
+.bu-pixel-button--alt { background: var(--bu-cabinet); color: var(--bu-ink); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .hero__film { justify-self: center; width: 100%; max-width: 360px; display: grid; gap: 16px; }
 .film {
